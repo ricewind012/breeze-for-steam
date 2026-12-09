@@ -1,0 +1,35 @@
+@use "mixins/controls";
+
+:where(#ControlBox) {
+	box-shadow: none;
+	opacity: 1;
+
+	&:where([role="combobox"]) {
+		@include controls.dropdown;
+
+		&:where([aria-expanded="true"]) {
+			@include controls.dropdown--active;
+		}
+
+		&:where(#Disabled) {
+			@include controls.button--disabled;
+		}
+	}
+
+	&:where(:not([role="combobox"])) {
+		@include controls.text-field;
+
+		&:where(#Disabled) {
+			@include controls.text-field--disabled;
+		}
+
+		&:where(:focus-within) {
+			@include controls.text-field--active;
+		}
+	}
+
+	// caret
+	& > :last-child {
+		display: none;
+	}
+}

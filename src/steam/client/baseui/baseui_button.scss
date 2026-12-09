@@ -1,0 +1,10 @@
+@use "mixins/controls";
+
+:where(#Button) {
+	@include controls.button;
+
+	&:disabled,
+	&[aria-disabled="true"] {
+		@include controls.button--disabled;
+	}
+}

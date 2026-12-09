@@ -1,42 +1,16 @@
-# A more advanced theme template
+# Breeze for Steam
 
-This uses a class map from [this][web-app-class-maps] package.
+> [!NOTE]
+> This theme may not be as accurate, as most CSS is stolen from [Union][union-css], which is a WIP, and has, at the time of writing, several small differences from the default KDE application style, and the disabled/inactive states are not calculated within CSS. In conclusion, KDE is one huge clusterfuck.
 
-## Example
+> [!TIP]
+> You can use your custom colors by generating them with the [generate-colors][generate-colors-script] script and copying the output into Millennium's Quick CSS.
 
-Let's say you have a file called `src/desktop/titlebarcontrols.css`:
+## TODO
 
-```css
-/* Remove useless shit */
-#AnnouncementsButton,
-#GamepadUIToggle {
-	display: none;
-}
-```
+- Animations
+- Active/inactive window colors
+- All the different KDE options
 
-It will be compiled to the following code residing in `dist/desktop/titlebarcontrols.css`:
-
-```css
-/* Remove useless shit */
-._5wILZhsLODVwGfcJ0hKmJ,
-._3LKQ3S_yqrebeNLF6aeiog {
-	display: none;
-}
-```
-
-This example resides in the `src` directory. The files whose class names will be replaced will reside in the `dist` directory.
-
-## Usage
-
-```sh
-# Install dependencies
-$ bun i
-
-# See the readable versions of classes
-$ bunx web-app-class-maps make-readable-classes
-
-# ...and build!
-$ bun run build
-```
-
-[web-app-class-maps]: https://github.com/ricewind012/web-app-class-maps
+[generate-colors-script]: https://github.com/ricewind012/breeze-for-steam/blob/master/scripts/generate-colors
+[union-css]: https://github.com/KDE/union/tree/master/src/input/css/styles/breeze/contents/css

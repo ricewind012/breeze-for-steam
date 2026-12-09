@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+
+: "${XDG_CONFIG_HOME:=$HOME/.config}"
+: "${XDG_DATA_HOME:-$HOME/.local/share}"
+
+# BackgroundNormal -> background-normal
+to_kebab_case() {
+	local value=$1
+	while [[ $value =~ [A-Z] ]]; do
+		ch=${BASH_REMATCH[0]}
+		value=${value//$ch/-${ch,,}}
+	done
+	REPLY=$value
+}
+
+parse_color() {
+	to_kebab_case "$k"
+	name=$REPLY
+	IFS=, read -r r g b <<< "$v"
+	printf -v REPLY -- \
+		'\t--kcolorscheme-%s-%s: rgb(%d %d %d);' \
+		"$section" "${name#-}" "$r" "$g" "$b"
+}
+
+parse_font() {
+	to_kebab_case "$k"
+	k=$REPLY
+	IFS=, read -r name size _ <<< "$v"
+	printf -v REPLY -- \
+		'\t--%s-text-%s: %dpt "%s";' \
+		"$section" "$k" "$size" "$name"
+}
+
+if [[ $1 ]]; then
+	for dir in /usr/share "$XDG_DATA_HOME"; do
+		: "$dir/color-schemes/$1.colors"
+		[[ -f $_ ]] && file=$_
+	done
+else
+	file=$XDG_CONFIG_HOME/kdeglobals
+fi
+
+if [[ ! -f $file ]]; then
+	printf 'No file to generate colors from.\n' >&2
+	exit 1
+fi
+
+printf ':root {\n'
+while read -r line; do
+	case $line in
+		'[Colors'* | '[General]' | '[WM]')
+			# [Colors:Header][Inactive] -> header-inactive
+			section=${line#'['}
+			section=${section%']'}
+			section=${section##*:}
+			section=${section//']['/-}
+			section=${section,,}
+			printf '\n'
+		;;
+
+		'['*)
+			section=
+		;;
+
+		*=*)
+			[[ -z $section ]] && continue
+
+			IFS='=' read -r k v <<< "$line"
+			type=
+			[[ $v =~ ^[0-9]+,[0-9]+,[0-9]+$ ]] && type=color
+			[[ $k == fixed || $k == font ]] && type=font
+			[[ $k == smallestReadableFont ]] && type=font
+			[[ -z $type ]] && continue
+
+			parse_$type
+			printf '%s\n' "$REPLY"
+		;;
+	esac
+done < "$file"
+printf '}\n'

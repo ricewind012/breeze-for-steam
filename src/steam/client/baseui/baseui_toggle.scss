@@ -1,0 +1,14 @@
+@use "mixins/controls";
+
+:where(#Handle),
+:where(#Track) {
+	display: none;
+}
+
+:where(#Root) {
+	@include controls.switch;
+
+	&[aria-checked="true"] {
+		@include controls.switch--checked;
+	}
+}

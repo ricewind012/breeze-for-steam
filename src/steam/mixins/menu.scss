@@ -1,0 +1,94 @@
+@mixin container {
+	background: var(--window-background-color);
+	border: 1px solid var(--window-border-color);
+	border-radius: var(--corner-radius);
+	box-shadow: 0px 2px var(--popup-shadow-size) 0px rgb(0 0 0 / 0.2);
+	color: var(--window-text-color);
+	padding: var(--small-spacing);
+}
+
+@mixin item {
+	min-height: var(--large-element-size);
+	min-width: var(--menu-item-width);
+
+	border: 1px solid transparent;
+	border-radius: var(--corner-radius);
+	color: var(--window-text-color);
+	gap: var(--small-spacing);
+	padding: var(--medium-spacing);
+
+	&:hover {
+		@include item--hovered;
+	}
+
+	&:active {
+		border-color: var(--highlight-color);
+		background-color: var(--highlight-color);
+		color: var(--highlight-text-color);
+	}
+
+	indicator {
+		width: var(--icon-size-small);
+		height: var(--icon-size-small);
+	}
+}
+
+@mixin item--disabled {
+	--window-text-color: var(--window-disabled-text-color);
+
+	border: none;
+	background: none;
+}
+
+@mixin item--hovered {
+	background-color: var(--focus-color);
+	border-color: var(--highlight-color);
+}
+
+@mixin item-parent {
+	&::after {
+		width: var(--icon-size-small);
+		height: var(--icon-size-small);
+		background-color: currentColor;
+		content: "";
+		mask: icon("arrow-right-symbolic");
+	}
+}
+
+@mixin item-secondary-text {
+	color: color-mix(
+		in srgb,
+		var(--window-background-color) 50%,
+		var(--window-text-color) 50%
+	);
+	margin-inline-start: 40px;
+}
+
+@mixin separator {
+	background-color: var(--window-border-color);
+	height: 1px;
+	margin: var(--small-spacing);
+
+	&.with-title {
+		background-color: transparent;
+		border-bottom: 1px solid var(--window-border-color);
+		color: color-mix(
+			in srgb,
+			var(--window-background-color) 50%,
+			var(--window-text-color) 50%
+		);
+		font-weight: bold;
+		height: var(--large-element-size);
+		/* Make the separator bit wider than rest of the content */
+		margin-inline: -2px;
+		padding: var(--small-spacing);
+
+		&:disabled {
+			color: color-mix(
+				in srgb,
+				var(--window-background-color) 50%,
+				var(--window-disabled-text-color) 50%
+			);
+		}
+	}
+}

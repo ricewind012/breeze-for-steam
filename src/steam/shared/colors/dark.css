@@ -1,0 +1,116 @@
+:root {
+	--kcolorscheme-button-background-alternate: rgb(30 87 116);
+	--kcolorscheme-button-background-normal: rgb(41 44 48);
+	--kcolorscheme-button-decoration-focus: rgb(61 174 233);
+	--kcolorscheme-button-decoration-hover: rgb(61 174 233);
+	--kcolorscheme-button-foreground-active: rgb(61 174 233);
+	--kcolorscheme-button-foreground-inactive: rgb(161 169 177);
+	--kcolorscheme-button-foreground-link: rgb(29 153 243);
+	--kcolorscheme-button-foreground-negative: rgb(218 68 83);
+	--kcolorscheme-button-foreground-neutral: rgb(246 116 0);
+	--kcolorscheme-button-foreground-normal: rgb(252 252 252);
+	--kcolorscheme-button-foreground-positive: rgb(39 174 96);
+	--kcolorscheme-button-foreground-visited: rgb(155 89 182);
+
+	--kcolorscheme-complementary-background-alternate: rgb(30 87 116);
+	--kcolorscheme-complementary-background-normal: rgb(32 35 38);
+	--kcolorscheme-complementary-decoration-focus: rgb(61 174 233);
+	--kcolorscheme-complementary-decoration-hover: rgb(61 174 233);
+	--kcolorscheme-complementary-foreground-active: rgb(61 174 233);
+	--kcolorscheme-complementary-foreground-inactive: rgb(161 169 177);
+	--kcolorscheme-complementary-foreground-link: rgb(29 153 243);
+	--kcolorscheme-complementary-foreground-negative: rgb(218 68 83);
+	--kcolorscheme-complementary-foreground-neutral: rgb(246 116 0);
+	--kcolorscheme-complementary-foreground-normal: rgb(252 252 252);
+	--kcolorscheme-complementary-foreground-positive: rgb(39 174 96);
+	--kcolorscheme-complementary-foreground-visited: rgb(155 89 182);
+
+	--kcolorscheme-header-background-alternate: rgb(32 35 38);
+	--kcolorscheme-header-background-normal: rgb(41 44 48);
+	--kcolorscheme-header-decoration-focus: rgb(61 174 233);
+	--kcolorscheme-header-decoration-hover: rgb(61 174 233);
+	--kcolorscheme-header-foreground-active: rgb(61 174 233);
+	--kcolorscheme-header-foreground-inactive: rgb(161 169 177);
+	--kcolorscheme-header-foreground-link: rgb(29 153 243);
+	--kcolorscheme-header-foreground-negative: rgb(218 68 83);
+	--kcolorscheme-header-foreground-neutral: rgb(246 116 0);
+	--kcolorscheme-header-foreground-normal: rgb(252 252 252);
+	--kcolorscheme-header-foreground-positive: rgb(39 174 96);
+	--kcolorscheme-header-foreground-visited: rgb(155 89 182);
+
+	--kcolorscheme-header-inactive-background-alternate: rgb(41 44 48);
+	--kcolorscheme-header-inactive-background-normal: rgb(32 35 38);
+	--kcolorscheme-header-inactive-decoration-focus: rgb(61 174 233);
+	--kcolorscheme-header-inactive-decoration-hover: rgb(61 174 233);
+	--kcolorscheme-header-inactive-foreground-active: rgb(61 174 233);
+	--kcolorscheme-header-inactive-foreground-inactive: rgb(161 169 177);
+	--kcolorscheme-header-inactive-foreground-link: rgb(29 153 243);
+	--kcolorscheme-header-inactive-foreground-negative: rgb(218 68 83);
+	--kcolorscheme-header-inactive-foreground-neutral: rgb(246 116 0);
+	--kcolorscheme-header-inactive-foreground-normal: rgb(252 252 252);
+	--kcolorscheme-header-inactive-foreground-positive: rgb(39 174 96);
+	--kcolorscheme-header-inactive-foreground-visited: rgb(155 89 182);
+
+	--kcolorscheme-selection-background-alternate: rgb(30 87 116);
+	--kcolorscheme-selection-background-normal: rgb(61 174 233);
+	--kcolorscheme-selection-decoration-focus: rgb(61 174 233);
+	--kcolorscheme-selection-decoration-hover: rgb(61 174 233);
+	--kcolorscheme-selection-foreground-active: rgb(252 252 252);
+	--kcolorscheme-selection-foreground-inactive: rgb(161 169 177);
+	--kcolorscheme-selection-foreground-link: rgb(253 188 75);
+	--kcolorscheme-selection-foreground-negative: rgb(176 55 69);
+	--kcolorscheme-selection-foreground-neutral: rgb(198 92 0);
+	--kcolorscheme-selection-foreground-normal: rgb(252 252 252);
+	--kcolorscheme-selection-foreground-positive: rgb(23 104 57);
+	--kcolorscheme-selection-foreground-visited: rgb(155 89 182);
+
+	--kcolorscheme-tooltip-background-alternate: rgb(32 35 38);
+	--kcolorscheme-tooltip-background-normal: rgb(41 44 48);
+	--kcolorscheme-tooltip-decoration-focus: rgb(61 174 233);
+	--kcolorscheme-tooltip-decoration-hover: rgb(61 174 233);
+	--kcolorscheme-tooltip-foreground-active: rgb(61 174 233);
+	--kcolorscheme-tooltip-foreground-inactive: rgb(161 169 177);
+	--kcolorscheme-tooltip-foreground-link: rgb(29 153 243);
+	--kcolorscheme-tooltip-foreground-negative: rgb(218 68 83);
+	--kcolorscheme-tooltip-foreground-neutral: rgb(246 116 0);
+	--kcolorscheme-tooltip-foreground-normal: rgb(252 252 252);
+	--kcolorscheme-tooltip-foreground-positive: rgb(39 174 96);
+	--kcolorscheme-tooltip-foreground-visited: rgb(155 89 182);
+
+	--kcolorscheme-view-background-alternate: rgb(29 31 34);
+	--kcolorscheme-view-background-normal: rgb(20 22 24);
+	--kcolorscheme-view-decoration-focus: rgb(61 174 233);
+	--kcolorscheme-view-decoration-hover: rgb(61 174 233);
+	--kcolorscheme-view-foreground-active: rgb(61 174 233);
+	--kcolorscheme-view-foreground-inactive: rgb(161 169 177);
+	--kcolorscheme-view-foreground-link: rgb(29 153 243);
+	--kcolorscheme-view-foreground-negative: rgb(218 68 83);
+	--kcolorscheme-view-foreground-neutral: rgb(246 116 0);
+	--kcolorscheme-view-foreground-normal: rgb(252 252 252);
+	--kcolorscheme-view-foreground-positive: rgb(39 174 96);
+	--kcolorscheme-view-foreground-visited: rgb(155 89 182);
+
+	--kcolorscheme-window-background-alternate: rgb(41 44 48);
+	--kcolorscheme-window-background-normal: rgb(32 35 38);
+	--kcolorscheme-window-decoration-focus: rgb(61 174 233);
+	--kcolorscheme-window-decoration-hover: rgb(61 174 233);
+	--kcolorscheme-window-foreground-active: rgb(61 174 233);
+	--kcolorscheme-window-foreground-inactive: rgb(161 169 177);
+	--kcolorscheme-window-foreground-link: rgb(29 153 243);
+	--kcolorscheme-window-foreground-negative: rgb(218 68 83);
+	--kcolorscheme-window-foreground-neutral: rgb(246 116 0);
+	--kcolorscheme-window-foreground-normal: rgb(252 252 252);
+	--kcolorscheme-window-foreground-positive: rgb(39 174 96);
+	--kcolorscheme-window-foreground-visited: rgb(155 89 182);
+
+	--kcolorscheme-general-last-used-custom-accent-color: rgb(233 58 154);
+	--general-text-fixed: 10pt "Adwaita Mono";
+	--general-text-font: 10pt "Noto Sans";
+
+	--kcolorscheme-wm-active-background: rgb(39 44 49);
+	--kcolorscheme-wm-active-blend: rgb(252 252 252);
+	--kcolorscheme-wm-active-foreground: rgb(252 252 252);
+	--kcolorscheme-wm-inactive-background: rgb(32 36 40);
+	--kcolorscheme-wm-inactive-blend: rgb(161 169 177);
+	--kcolorscheme-wm-inactive-foreground: rgb(161 169 177);
+}

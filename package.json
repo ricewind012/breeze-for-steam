@@ -1,16 +1,20 @@
 {
-	"name": "more-advanced-theme-template",
+	"name": "breeze-for-steam",
 	"version": "1.0.0",
 	"type": "module",
 	"private": true,
 	"scripts": {
-		"build": "bun get_steam_version steam && postcss --verbose src --base src --dir dist --ext css"
+		"build": "postcss --verbose src --base src --dir dist --ext css"
 	},
 	"dependencies": {
 		"@csstools/postcss-sass": "^5.1.1",
-		"web-app-class-maps": "github:ricewind012/web-app-class-maps",
 		"postcss-cli": "^11.0.0",
+		"postcss-discard-empty": "^9.0.8",
 		"postcss-functions": "^4.0.2",
-		"postcss-scss": "^4.0.9"
+		"postcss-scss": "^4.0.9",
+		"web-app-class-maps": "github:ricewind012/web-app-class-maps"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.10"
 	}
 }

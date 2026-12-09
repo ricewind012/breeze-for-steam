@@ -1,0 +1,34 @@
+{
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+	"linter": {
+		"rules": {
+			"correctness": {
+				"noUnknownFunction": {
+					"level": "on",
+					"options": {
+						"ignore": ["file", "icon"]
+					}
+				}
+			}
+		}
+	},
+	"overrides": [
+		{
+			"assist": {
+				"actions": {
+					"source": {
+						"useSortedKeys": "off",
+						"useSortedPackageJson": "on"
+					}
+				}
+			},
+			"includes": ["**/package.json"]
+		},
+		{
+			"formatter": {
+				"lineWidth": 100
+			},
+			"includes": ["src/steam/shared/vars.css"]
+		}
+	]
+}

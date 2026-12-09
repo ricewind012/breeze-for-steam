@@ -1,0 +1,410 @@
+:root {
+	/* my own, everything below is union */
+	--text-fixed: var(--general-text-font, 10pt "Hack");
+	--text-font: var(--general-text-font, 10pt "Noto Sans");
+	--text-font-small: var(--general-text-smallest-readable-font, 8pt "Noto Sans");
+
+	--kcolorscheme-button-background-disabled: rgb(
+		from var(--kcolorscheme-button-background-normal) r g b /
+		0.35
+	);
+	--kcolorscheme-button-background-inactive: var(--kcolorscheme-button-background-frame);
+	--kcolorscheme-button-decoration-frame: color-mix(
+		in srgb,
+		var(--button-active-background-color) 80%,
+		var(--button-active-text-color) 20%
+	);
+	--kcolorscheme-button-decoration-frame-disabled: rgb(
+		from var(--kcolorscheme-button-decoration-frame) r g b /
+		0.35
+	);
+	--kcolorscheme-button-decoration-frame-inactive: var(--kcolorscheme-button-decoration-frame);
+	--kcolorscheme-button-foreground-disabled: rgb(from var(--button-active-text-color) r g b / 0.35);
+	--kcolorscheme-button-foreground-inactive: var(--kcolorscheme-button-foreground-frame);
+
+	--kcolorscheme-view-decoration-frame: color-mix(
+		in srgb,
+		var(--view-background-color) 80%,
+		var(--view-text-color) 20%
+	);
+	--kcolorscheme-view-decoration-frame-disabled: rgb(
+		from var(--kcolorscheme-view-decoration-frame) r g b /
+		0.35
+	);
+
+	--kcolorscheme-window-decoration-frame: color-mix(
+		in srgb,
+		var(--window-background-color) 80%,
+		var(--window-text-color) 20%
+	);
+	--kcolorscheme-window-decoration-frame-disabled: rgb(
+		from var(--kcolorscheme-window-decoration-frame) r g b /
+		0.35
+	);
+
+	/* Standard Sizes */
+	--minimal-spacing: 2px;
+	--small-spacing: 4px;
+	--medium-spacing: 6px;
+	--large-spacing: 8px;
+	--grid-unit: 18px;
+	--corner-radius: 5px;
+
+	/* Icon sizes */
+	--icon-size-small: 16px;
+	--icon-size-smallmedium: 22px;
+	--icon-size-medium: 32px;
+	--icon-size-large: 48px;
+
+	/* Default item sizes */
+	--small-element-size: 16px;
+	--medium-element-size: 24px;
+	--large-element-size: 32px;
+	--scrollbar-size: 20px;
+	--non-interactive-scrollbar-size: 10px;
+	--menu-item-width: 150px;
+	--text-field-width: 200px;
+
+	/* Colors */
+	--highlight-color: var(--kcolorscheme-selection-background-normal);
+	--highlight-text-color: var(--kcolorscheme-selection-foreground-normal);
+	--highlight-hover-color: rgb(from var(--highlight-color) r g b / 0.3);
+
+	--window-text-color: var(--kcolorscheme-window-foreground-normal);
+	--window-background-color: var(--kcolorscheme-window-background-normal);
+	--window-background-alternate-color: var(--kcolorscheme-window-background-alternate);
+	--window-border-color: var(--kcolorscheme-window-decoration-frame);
+	--window-highlight-color: color-mix(
+		in srgb,
+		var(--window-background-color) 50%,
+		var(--highlight-color) 50%
+	);
+	--window-border-highlight-color: var(--highlight-color);
+
+	--view-text-color: var(--kcolorscheme-view-foreground-normal);
+	--view-background-color: var(--kcolorscheme-view-background-normal);
+	--view-background-alternate-color: var(--kcolorscheme-view-background-alternate);
+	--view-border-color: var(--kcolorscheme-view-decoration-frame);
+	--view-highlight-color: color-mix(
+		in srgb,
+		var(--view-background-color) 50%,
+		var(--highlight-color) 50%
+	);
+
+	/* TODO: change these */
+	--header-text-color: var(--kcolorscheme-header-foreground-text-active);
+	--header-background-color: var(--kcolorscheme-header-background-normal-active);
+	--header-background-inactive-color: var(--kcolorscheme-header-background-inactive);
+	--header-border-color: var(--kcolorscheme-header-decoration-frame-active);
+
+	--complementary-text-color: var(--kcolorscheme-complementary-foreground-text-active);
+	--complementary-background-color: var(--kcolorscheme-complementary-background-normal-active);
+
+	--positive-text: var(--kcolorscheme-view-foreground-positive-active);
+	--neutral-text: var(--kcolorscheme-view-foreground-neutral-active);
+	--negative-text: var(--kcolorscheme-view-foreground-negative-active);
+	--positive-background: var(--kcolorscheme-view-background-positive-active);
+	--neutral-background: var(--kcolorscheme-view-background-neutral-active);
+	--negative-background: var(--kcolorscheme-view-background-negative-active);
+
+	--changed-foreground: var(--neutral-text);
+	--changed-background: var(--neutral-background);
+
+	--card-background-color: var(--view-background-color);
+	--card-text-color: var(--view-text-color);
+	--card-border-color: var(--view-border-color);
+	--card-hover-color: color-mix(
+		in srgb,
+		var(--card-background-color) 90%,
+		var(--highlight-color) 10%
+	);
+	--card-pressed-color: color-mix(
+		in srgb,
+		var(--card-background-color) 70%,
+		var(--highlight-color) 30%
+	);
+
+	--focus-outline-alpha: 0.3;
+	--focus-color: rgb(
+		from var(--kcolorscheme-window-decoration-focus-active) r g b /
+		var(--focus-outline-alpha)
+	);
+
+	--shadow-color: rgb(0 0 0 / 0.1);
+
+	/* Disabled colors */
+	--window-disabled-text-color: var(--kcolorscheme-window-foreground-text-disabled);
+	--window-disabled-background-color: var(--kcolorscheme-window-background-disabled);
+	--window-disabled-border-color: var(--kcolorscheme-window-decoration-frame-disabled);
+
+	--view-disabled-text-color: var(--kcolorscheme-view-foreground-text-disabled);
+	--view-disabled-background-color: var(--kcolorscheme-view-background-disabled);
+	--view-disabled-border-color: var(--kcolorscheme-view-decoration-frame-disabled);
+
+	--header-disabled-text-color: var(--kcolorscheme-header-foreground-text-disabled);
+	--header-disabled-background-color: var(--kcolorscheme-header-background-disabled);
+	--header-disabled-border-color: var(--kcolorscheme-header-decoration-frame-disabled);
+
+	--complementary-disabled-text-color: var(--kcolorscheme-complementary-foreground-text-disabled);
+
+	--highlight-disabled-color: color-mix(
+		in srgb,
+		var(--window-disabled-background-color) 80%,
+		var(--highlight-color) 20%
+	);
+	--highlight-disabled-text-color: color-mix(
+		in srgb,
+		var(--window-disabled-text-color) 80%,
+		var(--highlight-text-color) 20%
+	);
+
+	--card-disabled-background-color: var(--view-disabled-background-color);
+	--card-disabled-text-color: var(--view-disabled-text-color);
+	--card-disabled-border-color: var(--view-disabled-border-color);
+
+	/* Standard Elements */
+	--focus-outline: 2px solid var(--focus-color);
+	--dialog-shadow: 0px 1px 32px 0px rgb(0 0 0 / 0.3);
+
+	--indicator-color: rgb(from var(--window-text-color) r g b / 0.4);
+	--indicator-press-color: rgb(from var(--window-text-color) r g b / 0.7);
+	--indicator-current-color: rgb(from var(--window-text-color) r g b / 0.95);
+
+	/* application.css */
+	--window-active-background-color: var(--kcolorscheme-window-background-normal);
+	--window-active-text-color: var(--kcolorscheme-window-foreground-normal);
+	--window-active-border-color: var(--kcolorscheme-window-decoration-frame);
+
+	--window-inactive-background-color: var(--kcolorscheme-window-background-inactive);
+	--window-inactive-text-color: var(--kcolorscheme-window-foreground-text-inactive);
+	--window-inactive-border-color: var(--kcolorscheme-window-decoration-frame-inactive);
+
+	--header-active-background-color: var(--kcolorscheme-header-background-normal-active);
+	--header-active-text-color: var(--kcolorscheme-header-foreground-text-active);
+	--header-active-border-color: var(--kcolorscheme-header-decoration-frame-active);
+
+	--header-inactive-background-color: var(--kcolorscheme-header-background-inactive);
+	--header-inactive-text-color: var(--kcolorscheme-header-foreground-text-inactive);
+	--header-inactive-border-color: var(--kcolorscheme-header-decoration-frame-inactive);
+
+	--complementary-active-background-color: var(--kcolorscheme-header-background-normal-active);
+	--complementary-active-text-color: var(--kcolorscheme-header-foreground-text-active);
+	--complementary-active-border-color: var(--kcolorscheme-header-decoration-frame-active);
+
+	--complementary-inactive-background-color: var(--kcolorscheme-header-background-inactive);
+	--complementary-inactive-text-color: var(--kcolorscheme-header-foreground-text-inactive);
+	--complementary-inactive-border-color: var(--kcolorscheme-header-decoration-frame-inactive);
+
+	/* bars.css */
+	--bar-track-active-background-color: color-mix(
+		in srgb,
+		var(--window-background-color) 92.5%,
+		var(--window-text-color) 7.5%
+	);
+	--bar-track-active-border-color: var(--window-border-color);
+	--bar-filled-active-background-color: color-mix(
+		in srgb,
+		var(--window-background-color) 66.7%,
+		var(--highlight-color) 33.3%
+	);
+	--bar-filled-active-border-color: var(--highlight-color);
+	--bar-handle-active-background-color: var(--button-active-background-color);
+	--bar-handle-active-border-color: var(--button-active-border-color);
+
+	--bar-handle-active-highlight-color: var(--button-active-highlight-color);
+	--bar-handle-active-highlight-border-color: var(--button-active-border-highlight-color);
+
+	--bar-track-disabled-background-color: var(--window-disabled-background-color);
+	--bar-track-disabled-border-color: var(--window-disabled-border-color);
+	--bar-filled-disabled-background-color: color-mix(
+		in srgb,
+		var(--window-disabled-background-color) 25%,
+		var(--window-background-color) 75%
+	);
+	--bar-filled-disabled-border-color: var(--window-disabled-border-color);
+	--bar-handle-disabled-background-color: var(--button-disabled-background-color);
+	--bar-handle-disabled-border-color: var(--button-disabled-border-color);
+
+	--bar-handle-size: 20px;
+	--bar-tickmark-thickness: 2px;
+	--bar-tickmark-length: 8px;
+
+	--dial-inactive-background-color: color-mix(
+		in srgb,
+		var(--button-inactive-background-color) 50%,
+		var(--window-background-color) 50%
+	);
+	--dial-inactive-border-color: var(--button-inactive-border-color);
+	--dial-active-background-color: color-mix(
+		in srgb,
+		var(--button-active-background-color) 50%,
+		var(--window-background-color) 50%
+	);
+	--dial-active-border-color: var(--button-active-border-color);
+	--dial-disabled-background-color: color-mix(
+		in srgb,
+		var(--button-disabled-background-color) 50%,
+		var(--window-background-color) 50%
+	);
+	--dial-disabled-border-color: var(--button-disabled-border-color);
+
+	--dial-handle-inactive-background-color: var(--button-inactive-background-color);
+	--dial-handle-inactive-border-color: var(--button-inactive-border-color);
+	--dial-handle-active-background-color: color-mix(
+		in srgb,
+		var(--button-active-background-color) 50%,
+		var(--highlight-color) 50%
+	);
+	--dial-handle-active-border-color: color-mix(
+		in srgb,
+		var(--button-active-border-color) 50%,
+		var(--highlight-color) 50%
+	);
+	--dial-handle-disabled-background-color: var(--button-disabled-background-color);
+	--dial-handle-disabled-border-color: var(--button-disabled-border-color);
+
+	/* button.css */
+	--button-active-text-color: var(--kcolorscheme-button-foreground-normal);
+	--button-active-background-color: var(--kcolorscheme-button-background-normal);
+	--button-active-border-color: var(--kcolorscheme-button-decoration-frame);
+	--button-active-highlight-color: color-mix(
+		in srgb,
+		var(--button-active-background-color) 66.7%,
+		var(--highlight-color) 33.3%
+	);
+	--button-active-border-highlight-color: var(--highlight-color);
+	--button-active-checked-color: color-mix(
+		in srgb,
+		var(--button-active-background-color) 87.5%,
+		var(--button-active-text-color) 12.5%
+	);
+	--button-active-focus-color: rgb(
+		from var(--kcolorscheme-button-decoration-focus) r g b /
+		var(--focus-outline-alpha)
+	);
+
+	--button-active-header-border-color: var(--kcolorscheme-header-decoration-frame-active);
+	--button-active-header-highlight-color: color-mix(
+		in srgb,
+		var(--header-background-color) 66.7%,
+		var(--highlight-color) 33.3%
+	);
+	--button-active-header-checked-color: color-mix(
+		in srgb,
+		var(--header-background-color) 87.5%,
+		var(--header-text-color) 12.5%
+	);
+
+	--button-inactive-text-color: var(--kcolorscheme-button-foreground-inactive);
+	--button-inactive-background-color: var(--kcolorscheme-button-background-inactive);
+	--button-inactive-border-color: var(--kcolorscheme-button-decoration-frame-inactive);
+	--button-inactive-highlight-color: color-mix(
+		in srgb,
+		var(--button-inactive-background-color) 50%,
+		var(--highlight-color) 50%
+	);
+	--button-inactive-checked-color: color-mix(
+		in srgb,
+		var(--button-inactive-background-color) 80%,
+		var(--button-inactive-text-color) 20%
+	);
+
+	--button-disabled-text-color: var(--kcolorscheme-button-foreground-disabled);
+	--button-disabled-background-color: var(--kcolorscheme-button-background-disabled);
+	--button-disabled-border-color: var(--kcolorscheme-button-decoration-frame-disabled);
+	--button-disabled-highlight-color: color-mix(
+		in srgb,
+		var(--button-disabled-background-color) 66.7%,
+		var(--highlight-color) 33.3%
+	);
+
+	--button-border: 1px solid var(--button-active-border-color);
+	--button-border-highlight: 1px solid var(--button-active-border-highlight-color);
+	--button-shadow: 0px 1px 0px 0px rgb(0 0 0 / 0.1);
+	--button-focus: 2px solid var(--button-active-focus-color);
+
+	/* Values derived from Breeze QStyle metrics */
+	--button-default-size: 32px; /* 16 + 2 * 6 + 2 * 2  */
+	--button-padding: 8px; /* 6 + 2 */
+	--button-spacing: 4px;
+	--toolbutton-menu-padding: 2px;
+
+	/* Match Breeze QStyle color */
+	--combobox-popup-background-color: color-mix(
+		in srgb,
+		var(--window-background-color) 70%,
+		var(--view-background-color) 30%
+	);
+	--combobox-popup-highlight-color: color-mix(
+		in srgb,
+		var(--combobox-popup-background-color) 66.7%,
+		var(--highlight-color) 33.3%
+	);
+	--combobox-popup-text-color: var(--window-text-color);
+
+	/* check.css */
+	--checkable-indicator-active-background-color: var(--button-active-background-color);
+	--checkable-indicator-active-text-color: var(--button-active-text-color);
+	--checkable-indicator-active-border-color: var(--button-active-border-color);
+	--checkable-indicator-active-highlight-color: var(--button-active-highlight-color);
+	--checkable-indicator-active-highlight-border-color: var(--button-active-border-highlight-color);
+
+	--checkable-disabled-text-color: var(--window-disabled-text-color);
+	--checkable-indicator-disabled-background-color: var(--button-disabled-background-color);
+	--checkable-indicator-disabled-text-color: var(--button-disabled-text-color);
+	--checkable-indicator-disabled-border-color: var(--button-disabled-border-color);
+
+	--switch-indicator-active-background-color: color-mix(
+		in srgb,
+		var(--button-active-background-color) 90%,
+		var(--button-active-text-color) 10%
+	);
+	--switch-indicator-active-border-color: var(--button-active-border-color);
+	--switch-indicator-active-highlight-color: var(--button-active-highlight-color);
+	--switch-indicator-active-highlight-border-color: var(--button-active-border-highlight-color);
+
+	--switch-handle-active-background-color: var(--button-active-background-color);
+	--switch-handle-active-border-color: var(--button-active-border-color);
+	--switch-handle-active-highlight-border-color: var(--button-active-border-highlight-color);
+
+	--switch-disabled-text-color: var(--window-disabled-text-color);
+	--switch-indicator-disabled-background-color: var(--window-disabled-background-color);
+	--switch-indicator-disabled-border-color: var(--button-disabled-border-color);
+	--switch-handle-disabled-background-color: var(--button-disabled-background-color);
+	--switch-handle-disabled-border-color: var(--button-disabled-border-color);
+
+	/* delegate.css */
+	--delegate-spacing: var(--medium-spacing);
+	--delegate-padding: var(--small-spacing);
+	--delegate-total-padding: 10px; /* spacing + padding */
+	--focus-highlight-color: color-mix(
+		in srgb,
+		var(--highlight-color) 55%,
+		var(--view-background-color) 45%
+	);
+
+	/* popup.css */
+	--tooltip-text-color: var(--kcolorscheme-tooltip-foreground-normal);
+	--tooltip-background-color: var(--kcolorscheme-tooltip-background-normal);
+	--tooltip-border-color: var(--kcolorscheme-tooltip-decoration-frame);
+
+	--popup-shadow-size: 20px;
+
+	/* tabs.css */
+	--tab-background-color: color-mix(
+		in srgb,
+		var(--view-background-color) 83%,
+		var(--view-text-color) 17%
+	);
+	--tab-text-color: var(--view-text-color);
+	--tab-open-background-color: var(--window-background-color);
+	--tab-open-text-color: var(--window-text-color);
+	--tab-disabled-text-color: var(--button-disabled-text-color);
+	--tab-disabled-background-color: var(--button-disabled-background-color);
+
+	--tab-highlight-size: 3px;
+	--tab-default-width: 100px;
+	--tab-default-height: 24px;
+
+	--tab-highlight-border: var(--tab-highlight-size) solid var(--highlight-color);
+}

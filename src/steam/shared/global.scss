@@ -1,0 +1,29 @@
+:root {
+	--control-height-1: var(--small-element-size);
+	--control-height-2: var(--medium-element-size);
+	--control-height-3: var(--large-element-size);
+
+	--spacing-1: var(--minimal-spacing);
+	--spacing-2: var(--small-spacing);
+	--spacing-3: var(--medium-spacing);
+	--spacing-4: var(--large-spacing);
+	--spacing-5: calc(var(--minimal-spacing) * 5);
+	--spacing-6: calc(var(--small-spacing) * 5);
+	--spacing-7: calc(var(--medium-spacing) * 5);
+	--spacing-8: calc(var(--large-spacing) * 5);
+	--spacing-9: calc(var(--large-spacing) * 6);
+}
+
+&,
+::before,
+::after {
+	box-sizing: border-box;
+	font: var(--general-text-font);
+	// bruh
+	line-height: 1.4;
+}
+
+body {
+	color: var(--window-text-color);
+	font: var(--text-font);
+}

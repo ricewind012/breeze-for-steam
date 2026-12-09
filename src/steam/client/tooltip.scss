@@ -1,0 +1,18 @@
+@use "mixins/controls";
+
+#TextToolTip,
+#ToolTipCustom {
+	@include controls.tooltip;
+
+	font: inherit;
+	text-shadow: none;
+}
+
+#ToolTipInsetContent {
+	color: inherit;
+}
+
+#ToolTipTitle {
+	color: inherit;
+	font-weight: bold;
+}

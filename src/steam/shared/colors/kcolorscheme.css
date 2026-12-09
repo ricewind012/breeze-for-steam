@@ -1,0 +1,64 @@
+/* biome-ignore format: yep */
+:where(:root) {
+    /* ok */
+    --kcolorscheme-button-background-normal: custom-color("kcolorscheme", "active", "button", "background", "normal");
+    --kcolorscheme-button-background-disabled: custom-color("kcolorscheme", "disabled", "button", "background", "normal");
+    --kcolorscheme-button-background-inactive: custom-color("kcolorscheme", "inactive", "button", "background", "normal");
+    --kcolorscheme-button-decoration-frame: custom-color("kcolorscheme", "active", "button", "decoration", "frame");
+    --kcolorscheme-button-decoration-frame-disabled: custom-color("kcolorscheme", "disabled", "button", "decoration", "frame");
+	--kcolorscheme-button-decoration-frame-inactive:custom-color("kcolorscheme", "inactive", "button","decoration", "frame" );
+    --kcolorscheme-button-decoration-focus: custom-color("kcolorscheme", "active", "button", "decoration", "focus");
+    --kcolorscheme-button-foreground-normal: custom-color("kcolorscheme", "active", "button", "foreground", "text");
+    --kcolorscheme-button-foreground-inactive: custom-color("kcolorscheme", "inactive", "button", "foreground", "text");
+    --kcolorscheme-button-foreground-disabled: custom-color("kcolorscheme", "disabled", "button", "foreground", "text");
+
+    --kcolorscheme-complementary-background-normal-active: custom-color("kcolorscheme", "active", "complementary", "background", "normal");
+    --kcolorscheme-complementary-foreground-text-disabled: custom-color("kcolorscheme", "disabled", "complementary", "foreground", "text");
+    --kcolorscheme-complementary-foreground-text-active: custom-color("kcolorscheme", "active", "complementary", "foreground", "text");
+
+    --kcolorscheme-header-foreground-text-active: custom-color("kcolorscheme", "active", "header", "foreground", "text");
+    --kcolorscheme-header-background-normal-active: custom-color("kcolorscheme", "active", "header", "background", "normal");
+    --kcolorscheme-header-background-inactive: custom-color("kcolorscheme", "inactive", "header", "background", "normal");
+    --kcolorscheme-header-decoration-frame-active: custom-color("kcolorscheme", "active", "header", "decoration", "frame");
+    --kcolorscheme-header-foreground-text-inactive: custom-color("kcolorscheme", "inactive", "header", "foreground", "text");
+    --kcolorscheme-header-decoration-frame-inactive: custom-color("kcolorscheme", "inactive", "header", "decoration", "frame");
+    --kcolorscheme-header-foreground-text-disabled: custom-color("kcolorscheme", "disabled", "header", "foreground", "text");
+    --kcolorscheme-header-background-disabled: custom-color("kcolorscheme", "disabled", "header", "background", "normal");
+    --kcolorscheme-header-decoration-frame-disabled: custom-color("kcolorscheme", "disabled", "header", "decoration", "frame");
+
+    /* ok */
+    --kcolorscheme-selection-background-normal: custom-color("kcolorscheme", "active", "selection", "background", "normal");
+    --kcolorscheme-selection-foreground-normal: custom-color("kcolorscheme", "active", "selection", "foreground", "text");
+
+    /* ok */
+    --kcolorscheme-tooltip-foreground-normal: custom-color("kcolorscheme", "active", "tooltip", "foreground", "text");
+    --kcolorscheme-tooltip-background-normal: custom-color("kcolorscheme", "active", "tooltip", "background", "normal");
+    --kcolorscheme-tooltip-decoration-frame: custom-color("kcolorscheme", "active", "tooltip", "decoration", "frame");
+    
+
+    --kcolorscheme-view-foreground-normal: custom-color("kcolorscheme", "active", "view", "foreground", "text");
+    --kcolorscheme-view-background-normal: custom-color("kcolorscheme", "active", "view", "background", "normal");
+    --kcolorscheme-view-background-alternate: custom-color("kcolorscheme", "active", "view", "background", "alternate");
+    --kcolorscheme-view-decoration-frame: custom-color("kcolorscheme", "active", "view", "decoration", "frame");
+    --kcolorscheme-view-foreground-positive-active: custom-color("kcolorscheme", "active", "view", "foreground","positive");
+    --kcolorscheme-view-foreground-neutral-active: custom-color("kcolorscheme", "active", "view", "foreground","neutral");
+    --kcolorscheme-view-foreground-negative-active: custom-color("kcolorscheme", "active", "view", "foreground","negative");
+    --kcolorscheme-view-background-positive-active: custom-color("kcolorscheme", "active", "view", "background","positive");
+    --kcolorscheme-view-background-neutral-active: custom-color("kcolorscheme", "active", "view", "background","neutral");
+    --kcolorscheme-view-background-negative-active: custom-color("kcolorscheme", "active", "view", "background","negative");
+    --kcolorscheme-view-foreground-text-disabled: custom-color("kcolorscheme", "disabled", "view", "foreground", "text");
+    --kcolorscheme-view-background-disabled: custom-color("kcolorscheme", "disabled", "view", "background", "normal");
+    --kcolorscheme-view-decoration-frame-disabled: custom-color("kcolorscheme", "disabled", "view", "decoration", "frame");
+
+    --kcolorscheme-window-background-inactive: custom-color("kcolorscheme", "inactive", "window", "background", "normal");
+    --kcolorscheme-window-foreground-text-inactive: custom-color("kcolorscheme", "inactive", "window", "foreground", "text");
+    --kcolorscheme-window-decoration-frame-inactive: custom-color("kcolorscheme", "inactive", "window", "decoration", "frame");
+    --kcolorscheme-window-foreground-normal: custom-color("kcolorscheme", "active", "window", "foreground", "text");
+    --kcolorscheme-window-background-normal: custom-color("kcolorscheme", "active", "window", "background", "normal");
+    --kcolorscheme-window-background-alternate: custom-color("kcolorscheme", "active", "window", "background", "alternate");
+    --kcolorscheme-window-decoration-frame: custom-color("kcolorscheme", "active", "window", "decoration", "frame");
+    --kcolorscheme-window-decoration-focus-active: custom-color("kcolorscheme", "active", "window", "decoration", "focus");
+    --kcolorscheme-window-foreground-text-disabled: custom-color("kcolorscheme", "disabled", "window", "foreground", "text");
+    --kcolorscheme-window-background-disabled: custom-color("kcolorscheme", "disabled", "window", "background", "normal");
+    --kcolorscheme-window-decoration-frame-disabled: custom-color("kcolorscheme", "disabled", "window", "decoration", "frame");
+}

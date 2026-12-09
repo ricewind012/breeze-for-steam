@@ -1,0 +1,211 @@
+@mixin button {
+	background: var(--button-active-background-color);
+	border: var(--button-border);
+	border-radius: var(--corner-radius);
+	box-shadow: var(--button-shadow);
+	color: var(--button-active-text-color);
+	gap: var(--button-spacing);
+	min-block-size: var(--button-default-size);
+	min-inline-size: var(--button-default-size);
+	padding: var(--button-padding);
+
+	&:hover {
+		border-color: var(--button-active-border-highlight-color);
+	}
+
+	&:active {
+		background: var(--button-active-highlight-color);
+		border-color: var(--button-active-border-highlight-color);
+		box-shadow: none;
+	}
+
+	&:focus:not(:active) {
+		border-color: var(--button-active-border-highlight-color);
+		outline: var(--button-focus);
+	}
+}
+
+/// TODO: what is this
+@mixin button--checked {
+	border: var(--button-border);
+	background: var(--button-active-checked-color);
+}
+
+@mixin button--disabled {
+	color: var(--button-disabled-text-color);
+	background: var(--button-disabled-background-color);
+	border-color: var(--button-disabled-border-color);
+	box-shadow: none;
+}
+
+/// @param {"checkmark" | "radio"} $type
+@mixin checkable($type) {
+	--icon: icon(#{$type});
+
+	background: var(--checkable-indicator-active-background-color);
+	border: 1px solid var(--checkable-indicator-active-border-color);
+	border-radius: $type == "checkmark" and var(--corner-radius) or 50%;
+	color: var(--checkable-indicator-active-text-color);
+	width: var(--icon-size-small);
+	height: var(--icon-size-small);
+	position: relative;
+
+	&:hover {
+		border-color: var(--checkable-indicator-active-highlight-border-color);
+	}
+
+	&:focus {
+		border-color: var(--checkable-indicator-active-highlight-border-color);
+		outline: var(--focus-outline);
+	}
+}
+
+@mixin checkable--checked {
+	background: var(--checkable-indicator-active-highlight-color);
+	border-color: var(--checkable-indicator-active-highlight-border-color);
+
+	&::before {
+		background-color: currentColor;
+		content: "";
+		inset: -1px;
+		mask: var(--icon);
+		position: absolute;
+	}
+}
+
+@mixin checkable--disabled {
+	background: var(--checkable-indicator-disabled-background-color);
+	border: 1px solid var(--checkable-indicator-disabled-border-color);
+	color: var(--checkable-indicator-disabled-text-color);
+}
+
+@mixin checkable-label {
+	gap: var(--small-spacing);
+	min-width: var(--medium-element-size);
+	min-height: var(--medium-element-size);
+}
+
+@mixin checkable-label--disabled {
+	color: var(--checkable-disabled-text-color);
+}
+
+@mixin dropdown {
+	@include button;
+
+	&::after {
+		background-color: currentColor;
+		content: "";
+		width: var(--icon-size-small);
+		height: var(--icon-size-small);
+		mask: icon("arrow-down");
+		padding-inline: var(--toolbutton-menu-padding);
+	}
+}
+
+@mixin dropdown--active {
+	background: var(--button-active-highlight-color);
+	border: var(--button-border-highlight);
+}
+
+@mixin switch {
+	align-items: center;
+	background-color: var(--switch-indicator-active-background-color);
+	border: 1px solid var(--switch-indicator-active-border-color);
+	border-radius: 6px;
+	display: flex;
+	width: 36px;
+	height: 12px;
+
+	&::before {
+		width: var(--grid-unit);
+		height: var(--grid-unit);
+		background-color: var(--switch-handle-active-background-color);
+		border: 1px solid var(--switch-handle-active-border-color);
+		border-radius: calc(var(--grid-unit) / 2);
+		box-shadow: var(--button-shadow);
+		content: "";
+		display: block;
+		margin-inline: -1px;
+	}
+
+	&:hover {
+		border-color: var(--switch-indicator-active-highlight-border-color);
+
+		&::before {
+			border-color: var(--switch-handle-active-highlight-border-color);
+		}
+	}
+
+	&:focus::before {
+		outline: var(--focus-outline);
+	}
+}
+
+@mixin switch--checked {
+	background-color: var(--switch-indicator-active-highlight-color);
+	border-color: var(--switch-indicator-active-highlight-border-color);
+	justify-content: end;
+}
+
+@mixin switch--disabled {
+	background-color: var(--switch-indicator-disabled-background-color);
+	border-color: var(--switch-indicator-disabled-border-color);
+	color: var(--switch-disabled-text-color);
+
+	&::before {
+		border-color: var(--switch-handle-disabled-border-color);
+		background-color: var(--switch-handle-disabled-background-color);
+	}
+}
+
+@mixin text-field {
+	background-color: var(--view-background-color);
+	border: 1px solid var(--view-border-color);
+	border-radius: var(--corner-radius);
+	height: var(--large-element-size);
+	color: var(--view-text-color);
+	padding: var(--medium-spacing);
+
+	&:hover {
+		border: 1px solid var(--highlight-color);
+	}
+}
+
+@mixin text-field--active {
+	border: 1px solid var(--highlight-color);
+}
+
+@mixin text-field--disabled {
+	color: var(--view-disabled-text-color);
+	background-color: var(--view-disabled-background-color);
+	border: 1px solid var(--view-disabled-border-color);
+
+	&::placeholder {
+		color: color-mix(
+			in srgb,
+			var(--view-text-color) 70%,
+			var(--view-background-color) 30%
+		);
+	}
+}
+
+@mixin text-field--focused {
+	outline: 2px solid var(--focus-color);
+}
+
+@mixin text-field-placeholder {
+	color: color-mix(
+		in srgb,
+		var(--view-text-color) 30%,
+		var(--view-background-color) 70%
+	);
+}
+
+@mixin tooltip {
+	background: var(--tooltip-background-color);
+	border: 1px solid var(--tooltip-border-color);
+	border-radius: var(--corner-radius);
+	box-shadow: 0px 2px var(--popup-shadow-size) 0px rgb(0 0 0 / 0.2);
+	color: var(--tooltip-text-color);
+	padding: var(--large-spacing);
+}

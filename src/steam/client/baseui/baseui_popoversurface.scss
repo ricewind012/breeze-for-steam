@@ -1,0 +1,39 @@
+@use "mixins/menu";
+
+:where(#ListBox) {
+	@include menu.container;
+
+	filter: none;
+
+	[role="separator"] {
+		@include menu.separator;
+
+		inline-size: unset;
+	}
+}
+
+:where(#ListBoxOption) {
+	@include menu.item;
+
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+
+	&:where([data-focused="true"], [data-selected="true"]):not(
+		[aria-disabled="true"],
+		:hover
+	) {
+		@include menu.item--hovered;
+	}
+
+	&:has([role="checkbox"][aria-checked="true"]) {
+	}
+
+	&[aria-disabled="true"] {
+		@include menu.item--disabled;
+	}
+
+	[role="checkbox"] {
+		display: none;
+	}
+}

@@ -1,0 +1,200 @@
+@use "mixins/controls";
+
+:where(.DialogBody) {
+	a {
+		color: var(--kcolorscheme-window-foreground-link);
+		text-decoration: underline;
+	}
+
+	// Used in launch options and app properties dialogs
+	input[type="radio"] {
+		@include controls.checkable($type: "radio");
+	}
+}
+
+:where(.DialogBodyText) {
+	color: inherit;
+	font: inherit;
+	margin: 0;
+	margin-block-end: 4px;
+}
+
+:where(.DialogButton) {
+	@include controls.button;
+
+	font: inherit;
+	margin: 0;
+
+	&.Disabled {
+		@include controls.button--disabled;
+	}
+
+	&::before {
+		display: none;
+	}
+}
+
+:where(.DialogCheckbox) {
+	@include controls.checkable($type: "checkmark");
+
+	box-shadow: none;
+	margin: 0;
+
+	&.Active {
+		@include controls.checkable--checked;
+	}
+
+	&.Disabled {
+		@include controls.checkable--disabled;
+
+		filter: none;
+		opacity: 1;
+	}
+
+	svg {
+		display: none;
+	}
+}
+
+:where(.DialogCheckbox_Container) {
+	@include controls.checkable-label;
+
+	align-items: center;
+	display: flex;
+	margin: 0;
+	padding: 0;
+
+	&.Disabled {
+		@include controls.checkable-label--disabled;
+
+		filter: none;
+		opacity: 1;
+	}
+}
+
+:where(.DialogContent) {
+	background: var(--window-active-background-color);
+	font: var(--text-font);
+	padding: var(--large-spacing);
+}
+
+:where(.DialogControlsSection),
+:where(.DialogControlsSectionHeader),
+:where(.DialogHeader),
+:where(.DialogSubHeader) {
+	&:not(:first-child) {
+		margin-block-start: var(--tabpanel_spacing);
+	}
+}
+
+:where(.DialogDropDown) {
+	@include controls.dropdown;
+
+	&.Active {
+		@include controls.dropdown--active;
+	}
+
+	&.Disabled {
+		@include controls.button--disabled;
+
+		opacity: 1;
+	}
+}
+
+:where(.DialogDropDown_Arrow) {
+	display: none;
+}
+
+:where(.DialogFooter) {
+	padding-block-start: 8px;
+}
+
+:where(.DialogHeader) {
+	color: var(--window-text-color);
+	font-size: 135%;
+	margin: 0;
+}
+
+:where(.DialogInput_ClearAction) {
+	@include controls.button;
+
+	inset-inline-end: var(--medium-spacing);
+}
+
+:where(.DialogInput_Wrapper) {
+	gap: 8px;
+}
+
+:where(.DialogRoundCheckboxField) {
+	height: unset;
+	margin: 0;
+	width: unset;
+}
+
+:where(.DialogRoundCheckboxField_Container) {
+	gap: 7px;
+	margin-block-end: 7px;
+}
+
+:where(.DialogRoundCheckboxField_Control) {
+	@include controls.checkable($type: "radio");
+
+	&.Active {
+		@include controls.checkable--checked;
+	}
+
+	&.Disabled {
+		@include controls.checkable--disabled;
+	}
+}
+
+:where(.DialogRoundCheckboxField_OuterCircle) {
+	display: none;
+}
+
+:where(.DialogTextInputBase) {
+	@include controls.text-field;
+
+	box-shadow: none;
+	font: inherit;
+
+	&:focus,
+	&:focus-within {
+		@include controls.text-field--active;
+	}
+
+	&:disabled,
+	&:read-only {
+		@include controls.text-field--disabled;
+	}
+
+	&::placeholder {
+		@include controls.text-field-placeholder;
+	}
+}
+
+:where(.DialogLabel),
+:where(.DialogToggle_Label) {
+	color: inherit;
+	font: inherit;
+	text-transform: unset;
+}
+
+:where(.DialogToggle_Label) {
+	line-height: 1;
+}
+
+:where(.DialogThreeColLayout),
+:where(.DialogTwoColLayout) {
+	gap: 8px;
+}
+
+:where(.ModalPosition_TopBar) {
+	display: none;
+}
+
+:where(.title-area) {
+	html[browsertype="DirectHWND"] & {
+		display: none;
+	}
+}

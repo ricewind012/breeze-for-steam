@@ -1,0 +1,7 @@
+:where(#Separator) {
+	&:where([aria-orientation="horizontal"]) {
+	}
+
+	&:where([aria-orientation="vertical"]) {
+	}
+}

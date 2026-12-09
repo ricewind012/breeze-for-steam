@@ -1,0 +1,42 @@
+@use "mixins/menu";
+
+#Arrow {
+	display: none;
+}
+
+#contextMenu {
+	@include menu.container;
+}
+
+#contextMenuContents {
+	// popups
+	background: none;
+}
+
+#contextMenuItem {
+	@include menu.item;
+
+	// #UpperCase
+	text-transform: none;
+
+	&:has(.DialogCheckbox.Active, .SVGIcon_Check) {
+		//@include menu.item-check;
+	}
+
+	&#active {
+		@include menu.item--hovered;
+	}
+
+	&.disabled {
+		@include menu.item--disabled;
+	}
+}
+
+#ContextMenuSeparator {
+	@include menu.separator;
+}
+
+// checkbox ?
+#IconContainer {
+	display: none;
+}
