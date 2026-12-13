@@ -1,0 +1,143 @@
+@use "mixins/controls";
+@use "mixins/style";
+
+#AddPerGameRow {
+	color: inherit;
+	font: inherit;
+}
+
+#BackgroundSetting {
+	#Header {
+		color: inherit;
+		font: inherit;
+		letter-spacing: 0;
+		text-transform: none;
+	}
+}
+
+#BackgroundSettingOperator {
+	block-size: unset;
+	color: inherit;
+	flex-direction: column;
+	font-size: 0;
+	margin: 0;
+
+	&::before {
+		block-size: 1lh;
+		content: "";
+		font: var(--text-font);
+	}
+
+	&::after {
+		block-size: var(--large-element-size);
+		content: "=";
+		display: grid;
+		font-size: 24px;
+		inline-size: var(--large-element-size);
+		place-items: center;
+	}
+
+	&#Multiply::after {
+		content: "x";
+	}
+
+	svg {
+		display: none;
+	}
+}
+
+#BackgroundSettingRow {
+	border-block-end: 1px solid var(--window-border-color);
+
+	#GameIconAndName {
+		span {
+			color: inherit;
+			font: inherit;
+		}
+	}
+
+	#TrashButton {
+		@include controls.button;
+
+		svg {
+			@include style.icon($name: "actions/trash-empty", $size: "small");
+
+			// Align for borders
+			// TODO: mixin?
+			margin-block-start: -1px;
+			margin-inline-start: -1px;
+		}
+	}
+}
+
+// gamerecordingwarning
+#ClearDiskSpaceButton {
+	padding-block-start: var(--small-spacing);
+}
+
+#ClearDiskSpaceRightColumn {
+	#Label {
+		color: inherit;
+		font: inherit;
+		font-size: 110%;
+		font-weight: bold;
+		letter-spacing: 0;
+		text-transform: none;
+	}
+
+	#Value {
+		color: inherit;
+		font: inherit;
+	}
+}
+
+#DiskSpace {
+	block-size: var(--large-element-size);
+	color: inherit;
+	font: var(--text-font);
+}
+
+#DiskSpaceInfo {
+	margin: 0;
+
+	#Icon {
+		@include style.icon($name: "actions/info", $size: "small");
+	}
+}
+
+#ModeDescriptionText {
+	padding: 0;
+}
+
+#Pip {
+	@include controls.checkable($type: "radio");
+
+	margin: 0;
+
+	&#ActivePip {
+		@include controls.checkable--checked;
+	}
+}
+
+#RecordingMode {
+	gap: var(--large-spacing);
+}
+
+#RecordingModeOption {
+	background: none;
+	border: none;
+	box-shadow: none;
+	gap: var(--medium-spacing);
+	padding: 0;
+
+	#Body {
+		color: inherit;
+		font: var(--text-small);
+		margin: 0;
+	}
+
+	#Header {
+		color: inherit;
+		font: var(--text-font);
+	}
+}

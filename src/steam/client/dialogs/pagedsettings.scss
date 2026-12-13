@@ -1,0 +1,121 @@
+@use "mixins/application";
+
+$-icons: (
+	// Steam settings
+	"/settings/account": "actions/user",
+	"/settings/friends": "actions/user-group-new",
+	"/settings/family": "actions/user-group-new",
+	"/settings/security": "actions/document-encrypted",
+
+	"/settings/notifications": "actions/notifications",
+	"/settings/interface": "devices/computer",
+	"/settings/store": "actions/amarok_cart_view",
+	"/settings/library": "places/folder-library",
+	"/settings/downloads": "actions/download",
+	"/settings/storage": "devices/drive",
+	"/settings/cloud": "actions/globe",
+	"/settings/ingame": "devices/input-gamepad",
+	"/settings/compatibility": "actions/tools",
+	"/settings/accessibility": "actions/visibility",
+
+	"/settings/controller/:type/:controllerIndex": "devices/input-gamepad",
+	"/settings/gamerecording": "devices/camera-video",
+	"/settings/voice": "devices/audio-input-microphone",
+	"/settings/remoteplay": "actions/globe",
+	"/settings/broadcast": "devices/camera-video",
+	"/settings/music": "actions/view-media-lyrics",
+	"/settings/developer": "actions/code-context",
+	"/settings/internal": "places/folder-root",
+);
+
+#PageListItem_Icon {
+	background-color: currentColor;
+	block-size: var(--icon-size-small);
+	color: inherit;
+	inline-size: var(--icon-size-small);
+	margin: 0;
+	mask: var(--icon);
+
+	svg {
+		display: none;
+	}
+}
+
+#PageListSeparator {
+	background: var(--window-border-color);
+	margin: var(--minimal-spacing) var(--corner-radius);
+}
+
+#PagedSettingsDialog_PageContent {
+	--dialog-spacing: calc(var(--grid-unit) - var(--medium-spacing));
+
+	padding: 0;
+
+	:where(& .DialogBody) {
+		color: inherit;
+		overflow: auto;
+		padding: var(--dialog-spacing);
+	}
+
+	:where(& .DialogHeader) {
+		@include application.toolbar;
+
+		align-items: center;
+		display: flex;
+		padding-inline: var(--dialog-spacing);
+	}
+}
+
+#PagedSettingsDialog_PageList {
+	@include application.list;
+
+	border-inline-end: 1px solid var(--window-border-color);
+}
+
+#PagedSettingsDialog_PageListColumn {
+	background: var(--view-background-color);
+	color: var(--view-text-color);
+	min-inline-size: 269px;
+	padding: 0;
+}
+
+#PagedSettingsDialog_PageListItem {
+	@include application.list-item;
+
+	@each $k, $v in $-icons {
+		&[id$="#{$k}"] {
+			--icon: icon("#{$v}");
+		}
+	}
+
+	&#Active {
+		@include application.list-item--active;
+	}
+}
+
+#PagedSettingsDialog_Title {
+	@include application.toolbar;
+
+	align-items: center;
+	display: flex;
+	font: var(--text-font);
+	font-size: 135%;
+	justify-content: space-between;
+	margin: 0;
+	position: relative;
+	text-transform: none;
+
+	html[browsertype="DirectHWND"] & {
+		color: transparent;
+	}
+
+	&::after {
+		@include application.toolbar-separator;
+
+		block-size: calc(100% - var(--medium-spacing) * 2);
+		content: "";
+		inset-block: var(--medium-spacing);
+		inset-inline-end: 0;
+		position: absolute;
+	}
+}

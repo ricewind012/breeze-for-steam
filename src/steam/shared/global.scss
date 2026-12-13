@@ -14,11 +14,10 @@
 	--spacing-9: calc(var(--large-spacing) * 6);
 }
 
-&,
+*,
 ::before,
 ::after {
 	box-sizing: border-box;
-	font: var(--general-text-font);
 	// bruh
 	line-height: 1.4;
 }
@@ -26,4 +25,26 @@
 body {
 	color: var(--window-text-color);
 	font: var(--text-font);
+}
+
+// Fix some bullshit CSS behavior
+.tool-tip-source {
+	display: flex;
+}
+
+// Common friendsui colors
+:where(.ingame) {
+	color: var(--positive-text);
+}
+
+:where(.offline) {
+	color: var(--window-disabled-text-color);
+}
+
+:where(.online) {
+	color: var(--window-text-color);
+}
+
+:where(.awayOrSnooze) {
+	color: var(--neutral-text);
 }

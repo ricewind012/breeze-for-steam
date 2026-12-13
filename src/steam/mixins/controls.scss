@@ -1,3 +1,36 @@
+@mixin bar-handle {
+	background: var(--bar-handle-active-background-color);
+	block-size: var(--bar-handle-size);
+	border: 1px solid var(--bar-handle-active-border-color);
+	border-radius: 10px;
+	box-shadow: var(--button-shadow);
+	inline-size: var(--bar-handle-size);
+
+	&:hover {
+		border-color: var(--bar-handle-active-highlight-border-color);
+	}
+
+	&:active {
+		box-shadow: none;
+	}
+}
+
+/// @param {"horizontal" | "vertical"} $orient
+@mixin bar-track($orient) {
+	background: var(--bar-track-active-background-color);
+	border: 1px solid var(--bar-track-active-border-color);
+	border-radius: var(--corner-radius);
+	#{$orient == "horizontal" and block-size or inline-size}: 6px;
+	overflow: visible;
+}
+
+@mixin bar-track--filled {
+	background: var(--bar-filled-active-background-color);
+	border: 1px solid var(--bar-filled-active-border-color);
+	border-radius: var(--corner-radius);
+	margin: -1px;
+}
+
 @mixin button {
 	background: var(--button-active-background-color);
 	border: var(--button-border);
@@ -35,6 +68,14 @@
 	color: var(--button-disabled-text-color);
 	background: var(--button-disabled-background-color);
 	border-color: var(--button-disabled-border-color);
+	box-shadow: none;
+}
+
+@mixin button-flat {
+	@include button;
+
+	background: none;
+	border-color: transparent;
 	box-shadow: none;
 }
 
@@ -133,6 +174,12 @@
 
 		&::before {
 			border-color: var(--switch-handle-active-highlight-border-color);
+		}
+	}
+
+	&:active {
+		&::before {
+			box-shadow: none;
 		}
 	}
 

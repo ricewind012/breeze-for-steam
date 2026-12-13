@@ -36,4 +36,8 @@
 	[role="checkbox"] {
 		display: none;
 	}
+
+	[style="--text-color: var(--color-text-body-description);"] {
+		font: var(--text-small);
+	}
 }

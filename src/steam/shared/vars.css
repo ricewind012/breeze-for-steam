@@ -2,7 +2,7 @@
 	/* my own, everything below is union */
 	--text-fixed: var(--general-text-font, 10pt "Hack");
 	--text-font: var(--general-text-font, 10pt "Noto Sans");
-	--text-font-small: var(--general-text-smallest-readable-font, 8pt "Noto Sans");
+	--text-small: var(--general-text-smallest-readable-font, 8pt "Noto Sans");
 
 	--kcolorscheme-button-background-disabled: rgb(
 		from var(--kcolorscheme-button-background-normal) r g b /
@@ -40,6 +40,12 @@
 	--kcolorscheme-window-decoration-frame-disabled: rgb(
 		from var(--kcolorscheme-window-decoration-frame) r g b /
 		0.35
+	);
+
+	--kcolorscheme-header-decoration-frame-active: color-mix(
+		in srgb,
+		var(--header-background-color) 80%,
+		var(--header-text-color) 20%
 	);
 
 	/* Standard Sizes */
@@ -91,12 +97,12 @@
 		var(--highlight-color) 50%
 	);
 
-	/* TODO: change these */
-	--header-text-color: var(--kcolorscheme-header-foreground-text-active);
-	--header-background-color: var(--kcolorscheme-header-background-normal-active);
-	--header-background-inactive-color: var(--kcolorscheme-header-background-inactive);
+	--header-text-color: var(--kcolorscheme-header-foreground-normal);
+	--header-background-color: var(--kcolorscheme-header-background-normal);
+	--header-background-inactive-color: var(--kcolorscheme-header-inactive-background-normal);
 	--header-border-color: var(--kcolorscheme-header-decoration-frame-active);
 
+	/* TODO: change these */
 	--complementary-text-color: var(--kcolorscheme-complementary-foreground-text-active);
 	--complementary-background-color: var(--kcolorscheme-complementary-background-normal-active);
 
@@ -179,19 +185,19 @@
 	--window-inactive-text-color: var(--kcolorscheme-window-foreground-text-inactive);
 	--window-inactive-border-color: var(--kcolorscheme-window-decoration-frame-inactive);
 
-	--header-active-background-color: var(--kcolorscheme-header-background-normal-active);
-	--header-active-text-color: var(--kcolorscheme-header-foreground-text-active);
+	--header-active-background-color: var(--kcolorscheme-header-background-normal);
+	--header-active-text-color: var(--kcolorscheme-header-foreground-normal);
 	--header-active-border-color: var(--kcolorscheme-header-decoration-frame-active);
 
-	--header-inactive-background-color: var(--kcolorscheme-header-background-inactive);
+	--header-inactive-background-color: var(--kcolorscheme-header-inactive-background-normal);
 	--header-inactive-text-color: var(--kcolorscheme-header-foreground-text-inactive);
 	--header-inactive-border-color: var(--kcolorscheme-header-decoration-frame-inactive);
 
-	--complementary-active-background-color: var(--kcolorscheme-header-background-normal-active);
-	--complementary-active-text-color: var(--kcolorscheme-header-foreground-text-active);
+	--complementary-active-background-color: var(--kcolorscheme-header-background-normal);
+	--complementary-active-text-color: var(--kcolorscheme-header-foreground-normal);
 	--complementary-active-border-color: var(--kcolorscheme-header-decoration-frame-active);
 
-	--complementary-inactive-background-color: var(--kcolorscheme-header-background-inactive);
+	--complementary-inactive-background-color: var(--kcolorscheme-header-inactive-background-normal);
 	--complementary-inactive-text-color: var(--kcolorscheme-header-foreground-text-inactive);
 	--complementary-inactive-border-color: var(--kcolorscheme-header-decoration-frame-inactive);
 

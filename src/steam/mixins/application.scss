@@ -1,0 +1,72 @@
+@mixin list {
+	padding: var(--large-spacing) var(--small-spacing);
+}
+
+@mixin list-item {
+	border: 1px solid transparent;
+	border-radius: var(--corner-radius);
+	color: var(--window-text-color);
+	gap: var(--medium-spacing);
+	padding: var(--small-spacing) var(--medium-spacing);
+
+	&:hover {
+		@include list-item--hovered;
+	}
+
+	&:active {
+		@include list-item--active;
+	}
+}
+
+@mixin list-item--active {
+	background: var(--highlight-color);
+	border-color: var(--highlight-color);
+	color: var(--highlight-text-color);
+}
+
+@mixin list-item--hovered {
+	background: var(--focus-color);
+	border-color: var(--highlight-color);
+}
+
+@mixin menubar {
+	background: var(--header-background-color);
+	border-block-end: 1px solid var(--header-border-color);
+}
+
+@mixin menubar-item {
+	border: 1px solid transparent;
+	border-radius: var(--corner-radius);
+	color: var(--window-text-color);
+	min-width: var(--medium-element-size);
+	height: var(--medium-element-size);
+	padding: var(--large-spacing) var(--medium-spacing);
+
+	&:hover {
+		@include menubar-item--active;
+	}
+
+	&:active {
+		background: var(--highlight-color);
+		color: var(--highlight-text-color);
+	}
+}
+
+@mixin menubar-item--active {
+	background: var(--focus-color);
+	border: 1px solid var(--highlight-color);
+}
+
+@mixin toolbar {
+	background: var(--header-background-color);
+	border-block-end: 1px solid var(--header-border-color);
+	color: var(--header-text-color);
+	min-block-size: calc(var(--large-element-size) + var(--medium-spacing) * 2);
+	padding: var(--medium-spacing);
+}
+
+@mixin toolbar-separator {
+	background: var(--window-border-color);
+	block-size: 100%;
+	inline-size: 1px;
+}

@@ -1,0 +1,10 @@
+#SettingsDialogBodyFade {
+	mask: none;
+}
+
+#SettingsDialogBodyText,
+#SettingsDialogDescriptionText {
+	color: inherit;
+	font: var(--text-small);
+	margin-block-start: var(--minimal-spacing);
+}

@@ -1,0 +1,50 @@
+@use "mixins/style";
+
+#FatButton {
+	align-items: center;
+	display: grid;
+	grid-template-areas: "icon heading" "icon details";
+	row-gap: 0;
+	text-align: start;
+
+	&:nth-child(1) {
+		--icon: icon("actions/view-financial-account-credit-card", 22);
+	}
+
+	&:nth-child(2) {
+		--icon: icon("actions/amarok_cart_view");
+	}
+
+	&:nth-child(3) {
+		--icon: icon("actions/user");
+	}
+
+	#Details {
+		color: var(--window-text-color);
+		grid-area: details;
+	}
+
+	#Highlight {
+		color: inherit;
+		margin-inline-start: var(--small-spacing);
+	}
+
+	#Label {
+		color: inherit;
+		font-size: 110%;
+		font-weight: bold;
+		grid-area: heading;
+	}
+
+	svg {
+		@include style.icon($size: "medium");
+
+		color: inherit;
+		grid-area: icon;
+		margin: 0;
+	}
+}
+
+#FatButtonRow {
+	margin-block-start: var(--large-spacing);
+}

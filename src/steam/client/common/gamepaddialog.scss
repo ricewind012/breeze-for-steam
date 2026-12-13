@@ -1,0 +1,36 @@
+@use "mixins/controls";
+
+#Field {
+	align-items: start;
+	background: none;
+	flex-direction: column;
+	gap: var(--large-spacing);
+	margin-block-start: var(--medium-spacing);
+	padding: 0;
+	padding-inline-start: calc(36px * var(--indent-level));
+
+	&:has(#Toggle) {
+		align-items: center;
+		flex-direction: row-reverse;
+	}
+
+	&#Disabled {
+		color: var(--window-disabled-text-color);
+	}
+}
+
+#FieldDescription {
+	color: inherit;
+	font: var(--text-small);
+	margin-block-start: var(--minimal-spacing);
+}
+
+#FieldLabel {
+	color: inherit;
+	font: inherit;
+}
+
+#FieldLeftColumn {
+	align-self: unset;
+	inline-size: 100%;
+}

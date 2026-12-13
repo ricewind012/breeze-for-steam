@@ -1,0 +1,239 @@
+@use "mixins/controls";
+@use "mixins/style";
+
+$-colors: (
+	DLC: 284,
+	Games: 133,
+	Media: 67,
+	Other: 246,
+	OtherDot: 246,
+	Shader: 286,
+	Updates: 0,
+	Workshop: 189,
+);
+
+#AppActionBar {
+	border-block-start: 1px solid var(--window-border-color);
+	inset: 0;
+	inset-block-start: unset;
+	padding: var(--medium-spacing);
+	position: absolute;
+}
+
+#AppActionBarButtons {
+	gap: var(--large-spacing);
+}
+
+#AppActionSelected {
+	color: inherit;
+	font: inherit;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+#AppBody {
+	border: 1px solid transparent;
+	border-radius: var(--corner-radius);
+	color: inherit;
+
+	&:hover {
+		background: var(--focus-color);
+		border-color: var(--highlight-color);
+	}
+}
+
+#AppHeader {
+	color: inherit;
+	font: inherit;
+	font-size: 120%;
+	padding: 0;
+
+	#Rule {
+		background: var(--window-border-color);
+		block-size: 1px;
+		margin-inline: var(--corner-radius);
+	}
+
+	[role="combobox"] {
+		@include controls.button-flat;
+
+		position: fixed;
+		inset-block-start: var(--medium-spacing);
+		inset-inline-end: calc(
+			var(--large-element-size) + var(--medium-spacing) * 2
+		);
+	}
+}
+
+#AppHeaderValue {
+	color: var(--window-disabled-text-color);
+	margin-inline-start: var(--small-spacing);
+}
+
+#AppInfoItem {
+	color: var(--window-text-color);
+	font: var(--text-small);
+	gap: var(--small-spacing);
+	letter-spacing: 0;
+	text-transform: none;
+
+	svg {
+		display: none;
+	}
+}
+
+#AppName {
+	color: inherit;
+	font: inherit;
+	font-size: 110%;
+	font-weight: bold;
+}
+
+#AppSize {
+	color: var(--window-text-color);
+	font: inherit;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+#AppUsageText,
+#AppUsageValue,
+#SpecialSectionText {
+	color: inherit;
+	margin: 0;
+}
+
+#AppUsageText,
+#SpecialSectionText {
+	&::after {
+		content: ":";
+	}
+}
+
+#ContentManagement {
+	overflow: visible;
+}
+
+#DriveDropdownControl {
+	margin: 0;
+}
+
+#DriveName {
+	color: inherit;
+	font: inherit;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+#DriveSettingsButton {
+	@include controls.button-flat;
+
+	position: absolute;
+	inset-block-start: var(--medium-spacing);
+	inset-inline-end: var(--medium-spacing);
+	margin: 0;
+
+	svg {
+		@include style.icon($name: "actions/application-menu", $size: "small");
+
+		flex-shrink: 0;
+	}
+}
+
+#DriveUsage {
+	@each $k, $v in $-colors {
+		&#{$k} {
+			background: hsl(from var(--bar-filled-active-background-color) #{$v} s l);
+			border-color: hsl(from var(--bar-filled-active-border-color) #{$v} s l);
+		}
+	}
+}
+
+#DriveUsageBar {
+	:where(&:not([style="width: 0%;"], [style^="width: 0.0"])) {
+		@include controls.bar-track--filled;
+	}
+}
+
+:where(#DriveUsageDot) {
+	block-size: var(--icon-size-small);
+	border: 1px solid;
+	inline-size: var(--icon-size-small);
+
+	&#DriveUsageFreeSpace {
+		background: var(--bar-track-active-background-color);
+		border-color: var(--bar-track-active-border-color);
+	}
+}
+
+#DriveUsageIndicator {
+	@include controls.bar-track($orient: "horizontal");
+
+	min-block-size: unset;
+}
+
+#DriveUsageLabels {
+	gap: var(--small-spacing);
+}
+
+#DriveUsageNumber {
+	@include style.parenthesize;
+
+	color: var(--window-disabled-text-color);
+	font: var(--text-small);
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+#DriveUsageText {
+	color: inherit;
+	font: var(--text-small);
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+#InstallDropdownOption {
+	color: inherit;
+	gap: var(--small-spacing);
+	justify-content: start;
+
+	#DriveName {
+		inline-size: unset;
+	}
+
+	#DriveSize {
+		@include style.parenthesize;
+
+		color: inherit;
+		font: inherit;
+		inline-size: unset;
+		letter-spacing: 0;
+		text-transform: none;
+	}
+
+	svg {
+		display: none;
+	}
+}
+
+#LibraryContent {
+	margin-block-end: calc(var(--large-element-size) + var(--medium-spacing));
+	overflow: visible;
+	padding-block-start: var(--large-spacing);
+}
+
+#LibraryHeader {
+	padding: 0;
+}
+
+#LibraryInventory {
+	margin-inline: calc(var(--dialog-spacing) * -1);
+}
+
+#OtherInfo {
+	display: flex;
+
+	svg {
+		@include style.icon($name: "actions/info", $size: "small");
+	}
+}

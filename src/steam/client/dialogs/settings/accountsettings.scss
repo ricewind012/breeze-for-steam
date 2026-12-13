@@ -1,0 +1,16 @@
+#Avatar {
+	margin-inline: 0 var(--large-spacing);
+}
+
+#EntryLabel {
+	padding-inline-end: var(--small-spacing);
+
+	&::after {
+		content: ":";
+	}
+}
+
+#EntryValue {
+	color: inherit;
+	font: inherit;
+}

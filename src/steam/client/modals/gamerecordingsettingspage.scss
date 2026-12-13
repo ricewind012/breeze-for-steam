@@ -1,0 +1,16 @@
+#OptionExplainer {
+	color: inherit;
+	font: inherit;
+	margin: 0;
+	margin-inline-start: calc(var(--icon-size-small) + var(--large-spacing));
+}
+
+#OptionTitle {
+	color: inherit;
+	font: inherit;
+	font-weight: bold;
+
+	svg {
+		display: none;
+	}
+}

@@ -1,0 +1,21 @@
+@use "mixins/menu";
+
+// Some guy really thought using !important here would be funny af
+body:is(.DesktopUI, .friendsui-container) .visible.visible #DialogDropDownMenu {
+	@include menu.container;
+
+	font: var(--general-text-font);
+	margin: 0;
+}
+
+#DialogDropDownMenu_Item {
+	@include menu.item;
+
+	&:where([aria-selected="true"]) {
+		@include menu.item--hovered;
+	}
+}
+
+#DialogDropDownMenu_Separator {
+	@include menu.separator;
+}

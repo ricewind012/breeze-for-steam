@@ -1,0 +1,38 @@
+#avatar {
+	border: none;
+	box-shadow: none;
+	block-size: 100%;
+	inline-size: 100%;
+}
+
+#avatarHolder {
+	block-size: var(--size);
+	inline-size: var(--size);
+	transform: none;
+
+	&:where(.X-Small) {
+		--size: var(--icon-size-small);
+	}
+
+	&:where(.Small) {
+		--size: var(--icon-size-smallmedium);
+	}
+
+	&:where(.Medium) {
+		--size: var(--icon-size-medium);
+	}
+
+	&:where(.Large),
+	&:where(.X-Large) {
+		--size: var(--icon-size-large);
+	}
+}
+
+#avatarStatus {
+	background: var(--status-color);
+
+	// for mask
+	.awayOrSnooze & {
+		opacity: 1;
+	}
+}

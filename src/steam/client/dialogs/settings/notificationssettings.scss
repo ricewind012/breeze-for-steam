@@ -1,0 +1,14 @@
+#NotificationSectionHeader {
+	flex-direction: column;
+
+	#Toggles {
+		margin-block-start: var(--medium-spacing);
+	}
+}
+
+#Toggles {
+	color: inherit;
+	font: var(--text-small);
+	letter-spacing: 0;
+	text-transform: none;
+}

@@ -22,8 +22,8 @@
 	}
 
 	&:active {
-		border-color: var(--highlight-color);
 		background-color: var(--highlight-color);
+		border-color: var(--highlight-color);
 		color: var(--highlight-text-color);
 	}
 
@@ -36,8 +36,8 @@
 @mixin item--disabled {
 	--window-text-color: var(--window-disabled-text-color);
 
-	border: none;
 	background: none;
+	border: none;
 }
 
 @mixin item--hovered {

@@ -3,6 +3,7 @@
 :where(.DialogBody) {
 	a {
 		color: var(--kcolorscheme-window-foreground-link);
+		font: inherit;
 		text-decoration: underline;
 	}
 
@@ -30,7 +31,7 @@
 	}
 
 	&::before {
-		display: none;
+		all: initial;
 	}
 }
 
@@ -83,7 +84,7 @@
 :where(.DialogHeader),
 :where(.DialogSubHeader) {
 	&:not(:first-child) {
-		margin-block-start: var(--tabpanel_spacing);
+		margin-block-start: var(--large-element-size);
 	}
 }
 
@@ -111,6 +112,7 @@
 
 :where(.DialogHeader) {
 	color: var(--window-text-color);
+	font: var(--text-font);
 	font-size: 135%;
 	margin: 0;
 }
@@ -132,8 +134,8 @@
 }
 
 :where(.DialogRoundCheckboxField_Container) {
-	gap: 7px;
-	margin-block-end: 7px;
+	gap: var(--large-spacing);
+	margin-block-end: 0;
 }
 
 :where(.DialogRoundCheckboxField_Control) {
@@ -186,11 +188,39 @@
 
 :where(.DialogThreeColLayout),
 :where(.DialogTwoColLayout) {
-	gap: 8px;
+	gap: var(--medium-spacing);
+
+	& > ._DialogLayout {
+		max-inline-size: unset;
+	}
+}
+
+.FullModalOverlay {
+	.ModalPosition_Content {
+		border: 1px solid var(--window-border-color);
+		border-radius: var(--corner-radius);
+		overflow: hidden;
+	}
+}
+
+:where(.ModalOverlayBackground) {
+	background: rgb(0 0 0 / 0.2);
+}
+
+:where(.ModalPosition_Content) {
+	box-shadow: var(--dialog-shadow);
+	color: var(--window-text-color);
+	font: var(--text-font);
 }
 
 :where(.ModalPosition_TopBar) {
 	display: none;
+}
+
+:where(.SettingsDialogSubHeader) {
+	color: inherit;
+	font-size: 120%;
+	font-weight: bold;
 }
 
 :where(.title-area) {

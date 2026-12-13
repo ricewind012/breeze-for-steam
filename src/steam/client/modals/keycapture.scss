@@ -1,0 +1,30 @@
+@use "mixins/controls";
+@use "mixins/style";
+
+#Explainer {
+	color: inherit;
+	font: var(--text-font);
+	font-size: 110%;
+}
+
+#Subhead {
+	color: inherit;
+	font: inherit;
+}
+
+#UnbindButton {
+	--button-default-size: 28px;
+	--button-padding: 4px;
+
+	@include controls.button-flat;
+
+	inset-inline-end: 2px;
+
+	svg {
+		@include style.icon($name: "actions/edit-clear", $size: "small");
+
+		* {
+			display: none;
+		}
+	}
+}

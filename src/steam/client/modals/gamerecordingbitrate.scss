@@ -1,0 +1,25 @@
+#AutoExplainer {
+	color: inherit;
+	font: inherit;
+}
+
+#BitrateOption {
+	color: var(--window-disabled-text-color);
+	font: inherit;
+
+	#Emphasis {
+		color: var(--window-text-color);
+	}
+}
+
+#BitRateTable {
+	background: none;
+	border: none;
+	color: inherit;
+	font: inherit;
+	padding: 0;
+
+	th {
+		color: inherit;
+	}
+}

@@ -1,0 +1,62 @@
+@use "mixins/controls";
+
+#Button {
+	--icon: icon("radio");
+
+	align-items: start;
+	background: none;
+	color: inherit;
+	flex-direction: row;
+	font: var(--text-font);
+	margin-inline-start: calc(var(--icon-size-small) + var(--medium-spacing));
+	padding: 0;
+	text-shadow: none;
+
+	&::before {
+		@include controls.checkable($type: "radio");
+
+		content: "";
+		inset: 1px;
+		inset-inline-start: calc(
+			var(--icon-size-small) * -1 - var(--medium-spacing)
+		);
+		position: absolute;
+	}
+
+	&:hover::before {
+		border-color: var(--checkable-indicator-active-highlight-border-color);
+	}
+
+	&:focus::before {
+		border-color: var(--checkable-indicator-active-highlight-border-color);
+		outline: var(--focus-outline);
+	}
+
+	&#Active {
+		&::before {
+			background: var(--checkable-indicator-active-highlight-color);
+			border-color: var(--checkable-indicator-active-highlight-border-color);
+		}
+
+		&::after {
+			background-color: currentColor;
+			content: "";
+			inset: 1px;
+			inset-inline-start: calc(
+				var(--icon-size-small) * -1 - var(--medium-spacing)
+			);
+			mask: var(--icon);
+			mask-repeat: no-repeat;
+			position: absolute;
+		}
+	}
+}
+
+#Group {
+	align-items: start;
+	background: none;
+	color: inherit;
+	flex-direction: column;
+	gap: var(--large-spacing);
+	padding: 0;
+}

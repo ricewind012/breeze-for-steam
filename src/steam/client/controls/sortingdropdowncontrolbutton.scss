@@ -1,0 +1,19 @@
+@use "mixins/controls";
+@use "mixins/style";
+
+#SortIcon {
+	display: none;
+}
+
+#SortingDropDownControlButton {
+	@include controls.dropdown;
+
+	font: var(--text-font);
+	margin: 0;
+
+	svg {
+		@include style.icon($name: "actions/view-sort", $size: "small");
+
+		margin: 0;
+	}
+}

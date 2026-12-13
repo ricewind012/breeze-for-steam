@@ -1,0 +1,13 @@
+@use "mixins/style";
+
+#KeyCapture {
+	// TODO: to DialogButton?
+	align-items: center;
+	display: flex;
+
+	&::before {
+		@include style.icon($name: "actions/configure", $size: "small");
+
+		content: "";
+	}
+}

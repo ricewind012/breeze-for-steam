@@ -1,0 +1,54 @@
+/// @param {String} $name
+/// @param {"small" | "smallmedium" | "medium" | "large"} $size
+/// @param {"normal" | "symbolic"} $type
+@mixin icon($name: null, $size, $type: "symbolic") {
+	@if $name {
+		--icon: icon(#{$name});
+	}
+
+	@if $type == "symbolic" {
+		background-color: currentColor;
+		mask: var(--icon);
+	} @else {
+		background: var(--icon);
+	}
+
+	block-size: var(--icon-size-#{$size});
+	inline-size: var(--icon-size-#{$size});
+}
+
+/// @param {"footer" | "header"} $pos
+/// @param {"negative" | "neutral" | "positive"} $type
+@mixin inline-message($pos: null, $type: null) {
+	background: color-mix(
+		in srgb,
+		var(--window-background-color) 80%,
+		var(--highlight-color) 20%
+	);
+	border: 1px solid var(--highlight-color);
+	border-radius: var(--corner-radius);
+	color: var(--window-text-color);
+	padding: var(--small-spacing) var(--large-spacing);
+
+	@if $pos {
+		border-radius: 0px;
+		border-inline: none;
+		border-#{$pos == "footer" and block-end or block-start}: none;
+	}
+
+	@if $type {
+		background-color: var(--#{$type}-background);
+		border: 1px solid var(--#{$type}-text);
+	}
+}
+
+/// `Text` -> `(Text)`
+@mixin parenthesize {
+	&::before {
+		content: "(";
+	}
+
+	&::after {
+		content: ")";
+	}
+}

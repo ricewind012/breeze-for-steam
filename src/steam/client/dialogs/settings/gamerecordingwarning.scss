@@ -1,0 +1,51 @@
+@use "mixins/style";
+
+.DialogContent[id$="/settings/gamerecording_Content"]
+	.DialogControlsSection
+	> [class="Panel"] {
+	display: flex;
+	flex-direction: column;
+}
+
+#Body {
+	color: inherit;
+	font: inherit;
+	margin: 0;
+}
+
+#Heading {
+	font-size: 110%;
+	font-weight: bold;
+}
+
+#Icon {
+	@include style.icon($size: "smallmedium", $type: "normal");
+
+	margin: 0;
+
+	* {
+		display: none;
+	}
+}
+
+#WarningBox {
+	@include style.inline-message($pos: "header");
+
+	font: var(--text-font);
+	gap: var(--large-spacing);
+	margin: calc(var(--dialog-spacing) * -1);
+	margin-block-end: var(--dialog-spacing);
+	order: -1;
+
+	&#Error {
+		--icon: icon("emblems/emblem-error", 22);
+	}
+
+	&#Info {
+		--icon: icon("emblems/emblem-information", 22);
+	}
+
+	&#Warning {
+		--icon: icon("emblems/emblem-important", 22);
+	}
+}

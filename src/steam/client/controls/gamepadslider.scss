@@ -1,0 +1,45 @@
+@use "mixins/controls";
+
+#DefaultValueTick {
+	block-size: var(--bar-handle-size);
+	inline-size: var(--bar-handle-size);
+	inset-block-start: calc(var(--bar-handle-size) - 6px);
+
+	&::before {
+		background: var(--bar-filled-active-border-color);
+		block-size: 100%;
+		content: "";
+		inline-size: 1px;
+	}
+
+	svg {
+		display: none;
+	}
+}
+
+#SliderControl {
+	block-size: var(--bar-handle-size);
+}
+
+#SliderControlAndNotches {
+	padding: 0;
+}
+
+#SliderHandle {
+	@include controls.bar-handle;
+}
+
+#SliderNotchLabel {
+	font: var(--text-font);
+	letter-spacing: 0;
+	padding: 0;
+	text-transform: none;
+}
+
+#SliderTrack {
+	@include controls.bar-track($orient: horizontal);
+
+	&::before {
+		@include controls.bar-track--filled;
+	}
+}

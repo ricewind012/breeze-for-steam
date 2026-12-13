@@ -1,0 +1,16 @@
+@use "mixins/controls";
+
+#Toggle {
+	@include controls.switch;
+
+	margin: 0;
+
+	&#On {
+		@include controls.switch--checked;
+	}
+}
+
+#ToggleRail,
+#ToggleSwitch {
+	display: none;
+}
