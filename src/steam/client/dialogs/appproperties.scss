@@ -1,0 +1,190 @@
+@use "mixins/style";
+@use "mixins/table";
+
+#AppProperties {
+	.DialogBody {
+		font: inherit;
+		margin: 0;
+	}
+}
+
+#BetaAccessCodeRow {
+	gap: var(--medium-spacing);
+}
+
+#BetaHeaderRow {
+	background: none;
+	font: var(--text-font);
+	font-size: 120%;
+	padding: 0;
+	text-transform: none;
+}
+
+#BetaLabel {
+	color: inherit;
+	font-size: 120%;
+	font-weight: bold;
+}
+
+#BetaName {
+	color: inherit;
+	font: inherit;
+	margin: 0 var(--large-spacing);
+
+	#DescText {
+		font: var(--text-small);
+	}
+}
+
+#BetaRadioButton {
+	border: none;
+	inline-size: var(--icon-size-small);
+}
+
+#BetaRow {
+	background: none;
+}
+
+#BetasTable {
+	background: none;
+	border: none;
+	box-shadow: none;
+	font: inherit;
+	gap: var(--large-spacing);
+	overflow: initial;
+}
+
+#BuildInfo,
+#SectionTopLine {
+	border-block-start: 1px solid var(--window-border-color);
+	color: inherit;
+	margin-block-start: var(--large-spacing);
+	padding-block-start: var(--small-spacing);
+}
+
+#DefaultOptionText {
+	color: inherit;
+	opacity: 0.75;
+}
+
+#DlcGrid {
+	@include table.container;
+
+	box-shadow: none;
+	font: inherit;
+	padding: 0;
+
+	#Name {
+		color: inherit;
+		font: inherit;
+	}
+}
+
+#DlcHeader {
+	@include table.header-button;
+
+	font: inherit;
+	text-transform: none;
+
+	&[tabindex="0"] {
+		@include table.header-button--sortable;
+
+		&:not([aria-sort])::after {
+			background-color: transparent;
+		}
+	}
+
+	&[aria-sort="ascending"] {
+		@include table.header-button--sort-ascending;
+	}
+
+	&[aria-sort="descending"] {
+		@include table.header-button--sort-descending;
+	}
+
+	// Triangle
+	& > div {
+		display: none;
+	}
+}
+
+#Error {
+	color: var(--negative-text);
+}
+
+#PrefDetailsToggle {
+	inline-size: unset;
+
+	svg {
+		@include style.icon($name: "actions/arrow-down", $size: "small");
+
+		margin: 0;
+	}
+}
+
+#PrivacyDLCDescription {
+	color: inherit;
+	font: inherit;
+	font-weight: bold;
+}
+
+#PrivacyDLCRow {
+	margin-inline-start: calc(36px + var(--medium-spacing));
+
+	#NameText {
+		color: inherit;
+	}
+}
+
+#WorkshopItemDependencies {
+	color: var(--view-text-color);
+	font: inherit;
+	padding: 0;
+}
+
+#WorkshopItemRow {
+	background: none;
+
+	#Details {
+		color: inherit;
+	}
+
+	#LoadOrder {
+		font: inherit;
+	}
+
+	#NameText {
+		text-decoration: underline;
+	}
+
+	#UnsubscribeButton {
+		block-size: unset;
+		inline-size: unset;
+
+		svg {
+			@include style.icon($name: "actions/trash-empty", $size: "small");
+		}
+	}
+
+	a {
+		text-decoration: none;
+	}
+}
+
+#WorkshopItemRowsScroll {
+	background-color: var(--view-background-color);
+	border: 1px solid var(--highlight-color);
+	border-radius: var(--corner-radius);
+	box-shadow: none;
+	color: var(--view-text-color);
+
+	& > :nth-child(even) > #WorkshopItemRow {
+		background: var(--view-background-alternate-color);
+	}
+}
+
+#WorkshopItemTagsContainer {
+	color: var(--view-text-color);
+	font: inherit;
+	padding: 0;
+}

@@ -26,19 +26,23 @@ $-icons: (
 	"/settings/music": "actions/view-media-lyrics",
 	"/settings/developer": "actions/code-context",
 	"/settings/internal": "places/folder-root",
+
+	// App properties
+	"/properties/general": "actions/configure",
+	"/properties/compatibility": "actions/tools",
+	"/properties/updates": "actions/download",
+	"/properties/localfiles": "actions/document-open-folder",
+	"/properties/betas": "actions/clock",
+	"/properties/controller": "devices/input-gamepad",
+	"/properties/dlc": "actions/view-list-details",
+	"/properties/workshop": "actions/tools",
+	"/properties/gamerecording": "devices/camera-video",
+	"/properties/privacy": "actions/view-private",
+	"/properties/customization": "actions/configure",
 );
 
 #PageListItem_Icon {
-	background-color: currentColor;
-	block-size: var(--icon-size-small);
-	color: inherit;
-	inline-size: var(--icon-size-small);
-	margin: 0;
-	mask: var(--icon);
-
-	svg {
-		display: none;
-	}
+	display: none;
 }
 
 #PageListSeparator {
@@ -90,6 +94,16 @@ $-icons: (
 
 	&#Active {
 		@include application.list-item--active;
+	}
+
+	&::before {
+		background-color: currentColor;
+		block-size: var(--icon-size-small);
+		color: inherit;
+		content: "";
+		inline-size: var(--icon-size-small);
+		margin: 0;
+		mask: var(--icon);
 	}
 }
 

@@ -7,7 +7,9 @@
 	gap: var(--large-spacing);
 	margin-block-start: var(--medium-spacing);
 	padding: 0;
-	padding-inline-start: calc(36px * var(--indent-level));
+	padding-inline-start: calc(
+		(36px + var(--medium-spacing)) * var(--indent-level)
+	);
 
 	&:has(#Toggle) {
 		align-items: center;

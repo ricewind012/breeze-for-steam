@@ -8,7 +8,7 @@ body:is(.DesktopUI, .friendsui-container) .visible.visible #DialogDropDownMenu {
 	margin: 0;
 }
 
-#DialogDropDownMenu_Item {
+#DialogDropDownMenu_Item:not(#DialogDropDownMenu_Separator) {
 	@include menu.item;
 
 	&:where([aria-selected="true"]) {
@@ -18,4 +18,6 @@ body:is(.DesktopUI, .friendsui-container) .visible.visible #DialogDropDownMenu {
 
 #DialogDropDownMenu_Separator {
 	@include menu.separator;
+
+	inline-size: unset;
 }

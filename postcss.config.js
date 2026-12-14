@@ -20,17 +20,25 @@ const functions = {
 	file: async (name) => {
 		const fileName = `${unquote(name)}.svg`;
 		const file = join("assets", "icons", fileName);
-		const base64 = encodeURIComponent(await readFile(file, "utf8"));
-		return `url("data:image/svg+xml,${base64}")`;
+		const content = encodeURIComponent(await readFile(file, "utf8"));
+		return `url("data:image/svg+xml,${content}")`;
 	},
 
 	/**
 	 * Output: `icon("name")` => `var(--icon-${name})`
 	 *
 	 * @param {string} name File name without the extension.
+	 * @param {"16" | "22" | "24" | "32" | "48" | "64"} size Icon size.
 	 */
-	icon: (name) => {
-		return `var(--icon-${unquote(name)})`;
+	icon: async (name, size = "16") => {
+		const [lhs, rhs] = unquote(name).split("/");
+		if (!rhs) {
+			return `var(--icon-${lhs})`;
+		}
+
+		const file = `/usr/share/icons/breeze/${lhs}/${size}/${rhs}.svg`;
+		const content = encodeURIComponent(await readFile(file, "utf8"));
+		return `url("data:image/svg+xml,${content}")`;
 	},
 };
 

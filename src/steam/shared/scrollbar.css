@@ -23,6 +23,10 @@
 	}
 }
 
+::-webkit-scrollbar-corner {
+	background-color: var(--window-background-color);
+}
+
 ::-webkit-scrollbar-thumb {
 	background-color: var(--bar-track-active-background-color);
 	border: var(--medium-spacing) solid transparent;

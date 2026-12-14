@@ -10,6 +10,13 @@
 	// Used in launch options and app properties dialogs
 	input[type="radio"] {
 		@include controls.checkable($type: "radio");
+
+		appearance: none;
+		margin: 0;
+
+		&:checked {
+			@include controls.checkable--checked;
+		}
 	}
 }
 
@@ -75,6 +82,7 @@
 
 :where(.DialogContent) {
 	background: var(--window-active-background-color);
+	color: var(--window-text-color);
 	font: var(--text-font);
 	padding: var(--large-spacing);
 }
