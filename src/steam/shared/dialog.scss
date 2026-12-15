@@ -1,4 +1,5 @@
 @use "mixins/controls";
+@use "mixins/style";
 
 :where(.DialogBody) {
 	a {
@@ -118,9 +119,9 @@
 }
 
 :where(.DialogHeader) {
+	@include style.heading($level: 1);
+
 	color: var(--window-text-color);
-	font: var(--text-font);
-	font-size: 135%;
 	margin: 0;
 }
 
@@ -225,9 +226,9 @@
 }
 
 :where(.SettingsDialogSubHeader) {
+	@include style.heading($level: 2, $type: "primary");
+
 	color: inherit;
-	font-size: 120%;
-	font-weight: bold;
 }
 
 :where(.title-area) {

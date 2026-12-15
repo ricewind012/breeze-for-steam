@@ -1,4 +1,7 @@
+@use "mixins/style";
+
 #OtherToolTipHeader {
+	@include style.heading($level: 4);
+
 	color: inherit;
-	font-size: 110%;
 }

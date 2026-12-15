@@ -43,9 +43,9 @@ $-colors: (
 }
 
 #AppHeader {
+	@include style.heading($level: 2);
+
 	color: inherit;
-	font: inherit;
-	font-size: 120%;
 	padding: 0;
 
 	#Rule {
@@ -83,10 +83,9 @@ $-colors: (
 }
 
 #AppName {
+	@include style.heading($level: 4, $type: "primary");
+
 	color: inherit;
-	font: inherit;
-	font-size: 110%;
-	font-weight: bold;
 }
 
 #AppSize {

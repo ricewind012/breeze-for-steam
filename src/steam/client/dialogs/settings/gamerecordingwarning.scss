@@ -14,8 +14,7 @@
 }
 
 #Heading {
-	font-size: 110%;
-	font-weight: bold;
+	@include style.heading($level: 4, $type: "primary");
 }
 
 #Icon {

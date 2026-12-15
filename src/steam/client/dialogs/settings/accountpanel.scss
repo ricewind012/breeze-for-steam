@@ -30,9 +30,9 @@
 	}
 
 	#Label {
+		@include style.heading($level: 4, $type: "primary");
+
 		color: inherit;
-		font-size: 110%;
-		font-weight: bold;
 		grid-area: heading;
 	}
 

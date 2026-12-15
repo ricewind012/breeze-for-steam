@@ -1,3 +1,28 @@
+@use "sass:map";
+
+$-heading-levels: (
+	1: 135%,
+	2: 120%,
+	3: 115%,
+	4: 110%,
+);
+
+/// @param {1 | 2 | 3 | 4} $level
+/// @param {"primary" | "secondary"} $type
+@mixin heading($level: null, $type: null) {
+	font: var(--text-font);
+
+	@if $level {
+		font-size: map.get($-heading-levels, $level);
+	}
+
+	@if $type == "primary" {
+		font-weight: bold;
+	} @else if $type == "secondary" {
+		opacity: 0.75;
+	}
+}
+
 /// @param {String} $name
 /// @param {"small" | "smallmedium" | "medium" | "large"} $size
 /// @param {"in-button" | "normal" | "symbolic"} $type

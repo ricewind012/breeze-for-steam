@@ -13,17 +13,17 @@
 }
 
 #BetaHeaderRow {
+	@include style.heading($level: 2);
+
 	background: none;
-	font: var(--text-font);
-	font-size: 120%;
 	padding: 0;
 	text-transform: none;
 }
 
 #BetaLabel {
+	@include style.heading($level: 2, $type: "primary");
+
 	color: inherit;
-	font-size: 120%;
-	font-weight: bold;
 }
 
 #BetaName {

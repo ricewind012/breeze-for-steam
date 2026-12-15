@@ -82,10 +82,9 @@
 
 #ClearDiskSpaceRightColumn {
 	#Label {
+		@include style.heading($level: 4, $type: "primary");
+
 		color: inherit;
-		font: inherit;
-		font-size: 110%;
-		font-weight: bold;
 		letter-spacing: 0;
 		text-transform: none;
 	}

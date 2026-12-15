@@ -1,4 +1,5 @@
 @use "mixins/application";
+@use "mixins/style";
 
 $-icons: (
 	// Steam settings
@@ -109,11 +110,10 @@ $-icons: (
 
 #PagedSettingsDialog_Title {
 	@include application.toolbar;
+	@include style.heading($level: 1);
 
 	align-items: center;
 	display: flex;
-	font: var(--text-font);
-	font-size: 135%;
 	justify-content: space-between;
 	margin: 0;
 	position: relative;
