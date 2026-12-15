@@ -8,12 +8,15 @@
 #SortingDropDownControlButton {
 	@include controls.dropdown;
 
-	font: var(--text-font);
 	margin: 0;
 
 	svg {
-		@include style.icon($name: "actions/view-sort", $size: "small");
+		@include style.icon(
+			$name: "actions/view-sort",
+			$type: "in-button",
+			$size: "small"
+		);
 
-		margin: 0;
+		margin-inline: 0;
 	}
 }

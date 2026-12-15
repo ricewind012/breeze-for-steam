@@ -27,7 +27,7 @@ parse_font() {
 	k=$REPLY
 	IFS=, read -r name size _ <<< "$v"
 	printf -v REPLY -- \
-		'\t--%s-text-%s: %dpt "%s";' \
+		'\t--%s-text-%s: %dpt / 1.3 "%s";' \
 		"$section" "$k" "$size" "$name"
 }
 

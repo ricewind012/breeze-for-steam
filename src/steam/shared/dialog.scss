@@ -30,7 +30,6 @@
 :where(.DialogButton) {
 	@include controls.button;
 
-	font: inherit;
 	margin: 0;
 
 	&.Disabled {

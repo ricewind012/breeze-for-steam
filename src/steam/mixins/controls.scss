@@ -1,3 +1,5 @@
+@use "mixins/style";
+
 @mixin bar-handle {
 	background: var(--bar-handle-active-background-color);
 	block-size: var(--bar-handle-size);
@@ -37,7 +39,10 @@
 	border-radius: var(--corner-radius);
 	box-shadow: var(--button-shadow);
 	color: var(--button-active-text-color);
+	display: flex;
+	font: var(--text-font);
 	gap: var(--button-spacing);
+	line-height: 1;
 	min-block-size: var(--button-default-size);
 	min-inline-size: var(--button-default-size);
 	padding: var(--button-padding);
@@ -134,12 +139,13 @@
 	@include button;
 
 	&::after {
-		background-color: currentColor;
+		@include style.icon(
+			$name: "actions/arrow-down",
+			$size: "small",
+			$type: "in-button"
+		);
+
 		content: "";
-		width: var(--icon-size-small);
-		height: var(--icon-size-small);
-		mask: icon("arrow-down");
-		padding-inline: var(--toolbutton-menu-padding);
 	}
 }
 

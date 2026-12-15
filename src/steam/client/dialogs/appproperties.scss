@@ -116,7 +116,11 @@
 	inline-size: unset;
 
 	svg {
-		@include style.icon($name: "actions/arrow-down", $size: "small");
+		@include style.icon(
+			$name: "actions/arrow-down",
+			$size: "small",
+			$type: "in-button"
+		);
 
 		margin: 0;
 	}
@@ -162,7 +166,11 @@
 		inline-size: unset;
 
 		svg {
-			@include style.icon($name: "actions/trash-empty", $size: "small");
+			@include style.icon(
+				$name: "actions/trash-empty",
+				$size: "small",
+				$type: "in-button"
+			);
 		}
 	}
 

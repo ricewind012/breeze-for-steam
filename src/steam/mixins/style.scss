@@ -1,12 +1,17 @@
 /// @param {String} $name
 /// @param {"small" | "smallmedium" | "medium" | "large"} $size
-/// @param {"normal" | "symbolic"} $type
+/// @param {"in-button" | "normal" | "symbolic"} $type
 @mixin icon($name: null, $size, $type: "symbolic") {
 	@if $name {
 		--icon: icon(#{$name});
 	}
 
-	@if $type == "symbolic" {
+	@if $type == "in-button" {
+		background-color: currentColor;
+		// 34px button height otherwise
+		margin-block: -1px;
+		mask: var(--icon);
+	} @else if $type == "symbolic" {
 		background-color: currentColor;
 		mask: var(--icon);
 	} @else {

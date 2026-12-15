@@ -1,8 +1,13 @@
 :root {
 	/* my own, everything below is union */
-	--text-fixed: var(--general-text-font, 10pt "Hack");
-	--text-font: var(--general-text-font, 10pt "Noto Sans");
-	--text-small: var(--general-text-smallest-readable-font, 8pt "Noto Sans");
+	--text-fixed: var(--general-text-font, 10pt / var(--text-line-height) "Hack");
+	--text-font: var(--general-text-font, 10pt / var(--text-line-height) "Noto Sans");
+	--text-line-height: 1.3;
+	--text-small: var(
+		--general-text-smallest-readable-font,
+		8pt /
+		var(--text-line-height) "Noto Sans"
+	);
 
 	--kcolorscheme-button-background-disabled: rgb(
 		from var(--kcolorscheme-button-background-normal) r g b /

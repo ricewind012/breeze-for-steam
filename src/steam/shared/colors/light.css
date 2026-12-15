@@ -104,8 +104,8 @@
 	--kcolorscheme-window-foreground-visited: rgb(155 89 182);
 
 	--kcolorscheme-general-last-used-custom-accent-color: rgb(233 58 154);
-	--general-text-fixed: 10pt "Adwaita Mono";
-	--general-text-font: 10pt "Noto Sans";
+	--general-text-fixed: 10pt / 1.3 "Adwaita Mono";
+	--general-text-font: 10pt / 1.3 "Noto Sans";
 
 	--kcolorscheme-wm-active-background: rgb(227 229 231);
 	--kcolorscheme-wm-active-blend: rgb(227 229 231);

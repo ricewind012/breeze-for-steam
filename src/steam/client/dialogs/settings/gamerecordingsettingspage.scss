@@ -20,6 +20,7 @@
 	color: inherit;
 	flex-direction: column;
 	font-size: 0;
+	line-height: 1;
 	margin: 0;
 
 	&::before {
@@ -60,7 +61,11 @@
 		@include controls.button;
 
 		svg {
-			@include style.icon($name: "actions/trash-empty", $size: "small");
+			@include style.icon(
+				$name: "actions/trash-empty",
+				$size: "small",
+				$type: "in-button"
+			);
 
 			// Align for borders
 			// TODO: mixin?

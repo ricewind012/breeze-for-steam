@@ -134,7 +134,11 @@ $-colors: (
 	margin: 0;
 
 	svg {
-		@include style.icon($name: "actions/application-menu", $size: "small");
+		@include style.icon(
+			$name: "actions/application-menu",
+			$size: "small",
+			$type: "in-button"
+		);
 
 		flex-shrink: 0;
 	}

@@ -6,7 +6,11 @@
 	display: flex;
 
 	&::before {
-		@include style.icon($name: "actions/configure", $size: "small");
+		@include style.icon(
+			$name: "actions/configure",
+			$size: "small",
+			$type: "in-button"
+		);
 
 		content: "";
 	}

@@ -21,7 +21,11 @@
 	inset-inline-end: 2px;
 
 	svg {
-		@include style.icon($name: "actions/edit-clear", $size: "small");
+		@include style.icon(
+			$name: "actions/edit-clear",
+			$size: "small",
+			$type: "in-button"
+		);
 
 		* {
 			display: none;
