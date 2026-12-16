@@ -1,0 +1,21 @@
+@use "mixins/application";
+
+#RootMenuBar {
+	@include application.menubar;
+
+	block-size: unset;
+	gap: 0;
+	margin: 0;
+	max-inline-size: unset;
+	padding: 0;
+}
+
+:where(#RootMenuButton) {
+	@include application.menubar-item;
+}
+
+#SteamButton {
+	svg {
+		display: none;
+	}
+}

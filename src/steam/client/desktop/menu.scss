@@ -1,0 +1,16 @@
+@use "mixins/application";
+@use "mixins/menu";
+
+#MenuOpen {
+	// #titlebarcontrols_Button and #rootmenu_RootMenuButton respectively
+	// & > [class=""] > div,
+	// &:has(> [class=""]:not(:has(> div))) {
+	// 	@include application.menubar-item--active;
+	// }
+}
+
+#Separator {
+	@include menu.separator;
+
+	border: none;
+}

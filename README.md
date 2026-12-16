@@ -1,7 +1,13 @@
 # Breeze for Steam
 
 > [!NOTE]
-> This theme may not be as accurate, as most CSS is stolen from [Union][union-css], which is a WIP, and has, at the time of writing, several small differences from the default KDE application style, and the disabled/inactive states are not calculated within CSS. In conclusion, KDE is one huge clusterfuck.
+> This theme may not be as accurate, as most CSS is stolen from [Union][union-css], which is a WIP, and, at the time of writing:
+>
+> - has several small differences from the default KDE application style
+> - the disabled/inactive states are not calculated within CSS
+> - some stuff (e.g. the settings content), has multiple ways of displaying content
+>
+> In conclusion, KDE is one huge clusterfuck, and so is this theme.
 
 > [!TIP]
 > You can use your custom colors by generating them with the [generate-colors][generate-colors-script] script and copying the output into Millennium's Quick CSS.

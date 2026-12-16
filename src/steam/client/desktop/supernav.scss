@@ -1,0 +1,62 @@
+@use "mixins/controls";
+
+// Uhhh, yeah. Holy shit
+#Arrow {
+	@include controls.button-flat;
+
+	border: none;
+	border-inline-end: var(--button-border);
+	border-radius: 0;
+
+	&#Disabled {
+		@include controls.button--disabled;
+
+		background: none;
+		border-inline-end: var(--button-border);
+	}
+
+	&[style] {
+		transform: none;
+
+		path {
+			transform: translateX(100%) scale(-1, 1);
+		}
+	}
+
+	path {
+		background: currentColor;
+		d: path("M0 0h16v16H0z");
+		mask: var(--icon-arrow-right);
+		// --icon-size-small, but if it's set to <=17px, it becomes mangled
+		mask-size: 18px;
+	}
+}
+
+#MenuButton {
+	@include controls.tab($dir: "top");
+
+	block-size: 100%;
+	display: flex;
+	align-items: center;
+	font: inherit;
+	justify-content: center;
+	text-shadow: none;
+
+	#SuperNavMenu#Selected & {
+		@include controls.tab--active($dir: "top");
+	}
+
+	&::after {
+		display: none;
+	}
+}
+
+#SuperNav {
+	@include controls.tab-bar($dir: "top");
+}
+
+#SuperNavMenu {
+	font: inherit;
+	padding: 0;
+	text-transform: none;
+}

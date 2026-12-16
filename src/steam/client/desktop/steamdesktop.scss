@@ -1,0 +1,71 @@
+@use "mixins/application";
+@use "mixins/controls";
+@use "mixins/style";
+
+#FocusBar,
+#URLBarReplacement {
+	display: none;
+}
+
+#SuperNavBar {
+	block-size: unset;
+	min-block-size: unset;
+	padding: 0;
+}
+
+#TitleBar {
+	block-size: unset;
+	flex-direction: column;
+}
+
+#TopBar {
+	background: var(--header-background-color);
+	box-shadow: none;
+}
+
+#URL {
+	@include controls.text-field;
+	@include controls.text-field--disabled;
+
+	font: inherit;
+}
+
+#URLBar {
+	@include application.toolbar;
+
+	box-shadow: none;
+	gap: var(--medium-spacing);
+
+	#ReloadButton {
+		@include controls.button;
+
+		svg {
+			@include style.icon(
+				$name: "actions/view-refresh",
+				$size: "small",
+				$type: "in-button"
+			);
+		}
+	}
+}
+
+#URLBarText {
+	background: none;
+	flex-grow: 1;
+	padding: 0;
+
+	#StatusIcon {
+		display: none;
+	}
+}
+
+#WindowControls {
+	html[browsertype="DirectHWND"] & {
+		display: none;
+	}
+}
+
+#Wrapper {
+	background: var(--window-background-color);
+	border: none;
+}

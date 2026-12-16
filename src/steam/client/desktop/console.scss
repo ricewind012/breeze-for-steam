@@ -1,0 +1,45 @@
+@use "mixins/controls";
+
+#Console {
+	background: var(--window-background-color);
+	color: var(--window-text-color);
+	font: var(--general-text-fixed);
+
+	pre {
+		color: inherit;
+	}
+}
+
+#ConsoleInner {
+	border-block-end: 1px solid var(--window-border-color);
+	padding: var(--large-spacing);
+
+	#Assert,
+	#Error {
+		color: var(--negative-text);
+	}
+
+	#Warning {
+		color: var(--neutral-text);
+	}
+
+	#Input {
+		color: inherit;
+		font-weight: bold;
+	}
+}
+
+#ConsoleInput {
+	padding: var(--large-spacing);
+}
+
+#Suggestion {
+	@include controls.button;
+}
+
+#Suggestions {
+	// 1px = shadow
+	block-size: calc(var(--button-default-size) + 1px);
+	inset-block-end: calc(100% + var(--large-spacing));
+	padding-inline: 0 var(--scrollbar-size);
+}

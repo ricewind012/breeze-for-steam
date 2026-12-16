@@ -1,0 +1,75 @@
+@use "mixins/controls";
+@use "mixins/style";
+
+#AddGameButton,
+#FriendsButton {
+	display: none;
+}
+
+#BottomBar {
+	background: none;
+	box-shadow: none;
+	flex: unset;
+	gap: var(--medium-spacing);
+	inline-size: fit-content;
+	padding: 0;
+}
+
+#BottomBarContainer {
+	inline-size: min-content;
+	inset-block-start: calc(anchor(start) + var(--medium-spacing));
+	inset-inline-start: calc(anchor(start) + var(--medium-spacing));
+	position: fixed;
+	position-anchor: --titlebarcontrols;
+}
+
+#DetailedDownloadProgress {
+	gap: var(--medium-spacing);
+	inline-size: unset;
+
+	#Icon {
+		block-size: var(--icon-size-small);
+		box-shadow: none;
+		inline-size: var(--icon-size-small);
+		margin-block: -1px;
+	}
+
+	#IconBevel,
+	#ProgressBar {
+		display: none;
+	}
+}
+
+#DownloadStatusContent {
+	@include controls.button;
+
+	& > #Icon {
+		@include style.icon(
+			$name: "actions/download",
+			$size: "small",
+			$type: "in-button"
+		);
+
+		color: inherit;
+	}
+
+	#Percentage {
+		@include style.parenthesize;
+	}
+
+	#Queue,
+	#Status,
+	#StatusLine {
+		color: inherit;
+		font: inherit;
+	}
+
+	#StatusLine {
+		gap: var(--small-spacing);
+	}
+}
+
+#Text {
+	color: inherit;
+	font: inherit;
+}

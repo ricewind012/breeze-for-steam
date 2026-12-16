@@ -27,6 +27,11 @@
 	--kcolorscheme-button-foreground-disabled: rgb(from var(--button-active-text-color) r g b / 0.35);
 	--kcolorscheme-button-foreground-inactive: var(--kcolorscheme-button-foreground-frame);
 
+	--kcolorscheme-view-background-disabled: rgb(
+		from var(--kcolorscheme-view-background-normal) r g b /
+		0.35
+	);
+	--kcolorscheme-view-background-inactive: var(--kcolorscheme-view-background-frame);
 	--kcolorscheme-view-decoration-frame: color-mix(
 		in srgb,
 		var(--view-background-color) 80%,
@@ -36,6 +41,9 @@
 		from var(--kcolorscheme-view-decoration-frame) r g b /
 		0.35
 	);
+	--kcolorscheme-view-decoration-frame-inactive: var(--kcolorscheme-view-decoration-frame);
+	--kcolorscheme-view-foreground-disabled: rgb(from var(--view-text-color) r g b / 0.35);
+	--kcolorscheme-view-foreground-inactive: var(--kcolorscheme-view-foreground-frame);
 
 	--kcolorscheme-window-decoration-frame: color-mix(
 		in srgb,
@@ -148,7 +156,7 @@
 	--window-disabled-background-color: var(--kcolorscheme-window-background-disabled);
 	--window-disabled-border-color: var(--kcolorscheme-window-decoration-frame-disabled);
 
-	--view-disabled-text-color: var(--kcolorscheme-view-foreground-text-disabled);
+	--view-disabled-text-color: var(--kcolorscheme-view-foreground-disabled);
 	--view-disabled-background-color: var(--kcolorscheme-view-background-disabled);
 	--view-disabled-border-color: var(--kcolorscheme-view-decoration-frame-disabled);
 

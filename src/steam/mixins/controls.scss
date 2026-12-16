@@ -1,5 +1,34 @@
 @use "mixins/style";
 
+/// @param {"top" | "right" | "bottom" | "left"} $dir
+@function get-opposite-dir($dir) {
+	@if $dir == "top" {
+		@return "block-end";
+	} @else if $dir == "bottom" {
+		@return "block-start";
+	} @else if $dir == "left" {
+		@return "inline-end";
+	} @else if $dir == "right" {
+		@return "inline-start";
+	}
+
+	@error "Unknown direction '#{$dir}'.";
+}
+
+/// i.e. returns `block-end` for `right` because the parent's `$dir` is also
+/// `right`.
+///
+/// @param {"top" | "right" | "bottom" | "left"} $dir
+@function get-opposite-dir-for-tab($dir) {
+	@if $dir == "top" or $dir == "bottom" {
+		@return "inline-end";
+	} @else if $dir == "left" or $dir == "right" {
+		@return "block-end";
+	}
+
+	@error "Unknown direction '#{$dir}'.";
+}
+
 @mixin bar-handle {
 	background: var(--bar-handle-active-background-color);
 	block-size: var(--bar-handle-size);
@@ -209,6 +238,41 @@
 		border-color: var(--switch-handle-disabled-border-color);
 		background-color: var(--switch-handle-disabled-background-color);
 	}
+}
+
+/// @param {"top" | "right" | "bottom" | "left"} $dir
+@mixin tab($dir) {
+	background: var(--tab-background-color);
+	border-#{get-opposite-dir-for-tab($dir)}: var(--button-border);
+	color: var(--tab-text-color);
+	min-block-size: var(--tab-default-height);
+	min-inline-size: var(--tab-default-width);
+	padding: var(--medium-spacing);
+
+	&:hover {
+		background: var(--button-active-highlight-color);
+		color: var(--button-active-text-color);
+	}
+
+	&:active {
+		background: var(--button-active-highlight-color);
+		color: var(--button-active-text-color);
+	}
+}
+
+/// @param {"top" | "right" | "bottom" | "left"} $dir
+@mixin tab--active($dir) {
+	// background: var(--tab-open-background-color);
+	// Original above, matches Union below
+	background: var(--button-active-highlight-color);
+	border-#{$dir}: var(--tab-highlight-size) solid var(--highlight-color);
+	color: var(--tab-open-text-color);
+	padding-#{$dir}: calc(var(--medium-spacing) - var(--tab-highlight-size));
+}
+
+/// @param {"top" | "right" | "bottom" | "left"} $dir
+@mixin tab-bar($dir) {
+	border-#{get-opposite-dir($dir)}: 1px solid var(--window-border-color);
 }
 
 @mixin text-field {

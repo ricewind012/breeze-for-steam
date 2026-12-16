@@ -1,0 +1,72 @@
+@use "mixins/application";
+@use "mixins/controls";
+@use "mixins/style";
+
+#AccountMenu {
+	@include controls.dropdown;
+
+	margin-inline-end: var(--medium-spacing);
+
+	#Chevron {
+		display: none;
+	}
+
+	#WalletBalance {
+		@include style.parenthesize;
+
+		color: var(--window-disabled-text-color);
+	}
+}
+
+#AnnouncementWave,
+#Icon {
+	display: none;
+}
+
+#Button {
+	@include controls.button;
+
+	margin-inline-end: var(--medium-spacing);
+
+	&#AnnouncementsButton {
+		--icon: icon("actions/mail-unread");
+
+		&#Active {
+			--icon: icon("actions/mail-unread-new");
+		}
+	}
+
+	&#GamepadUIToggle {
+		--icon: icon("devices/input-gamepad");
+
+		margin: 0;
+	}
+
+	&#NotificationsButton {
+		--icon: icon("actions/notifications");
+
+		margin: 0;
+
+		&#HasNew {
+			--icon: icon("actions/notification-active", 24);
+		}
+	}
+
+	&::before {
+		@include style.icon($size: "small", $type: "in-button");
+
+		content: "";
+	}
+}
+
+#NotificationButtonContainer {
+	margin-inline-end: var(--medium-spacing);
+}
+
+#TitleBarControls {
+	@include application.toolbar;
+
+	anchor-name: --titlebarcontrols;
+	justify-content: end;
+	margin: 0;
+}
