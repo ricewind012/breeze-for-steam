@@ -1,0 +1,91 @@
+@use "mixins/style";
+
+#AppIconDownloading,
+#GameIcon {
+	block-size: var(--icon-size-smallmedium);
+	border-radius: 0;
+	inline-size: var(--icon-size-smallmedium);
+	margin-inline-end: var(--medium-spacing);
+}
+
+#Container {
+	border: none;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	margin-inline-start: calc(
+		var(--icon-size-smallmedium) + var(--minimal-spacing) * 2
+	);
+
+	&:hover {
+		background: var(--highlight-hover-color);
+	}
+
+	&#HasContextMenuOpen,
+	&#Selected {
+		background: var(--view-highlight-color);
+	}
+
+	&#Uninstalled {
+		color: var(--window-disabled-text-color);
+	}
+
+	&::before {
+		background: var(--window-border-color);
+		block-size: 100%;
+		content: "";
+		inline-size: 1px;
+		inset-inline-start: 13px;
+		position: absolute;
+	}
+
+	// bro
+	* {
+		background: none;
+	}
+}
+
+#DownloadDash,
+#DownloadProgressSVG {
+	display: none;
+}
+
+#DownloadProgress {
+	@include style.parenthesize;
+
+	color: inherit;
+	font: var(--text-small);
+	opacity: 0.75;
+}
+
+#GameListEntryContainer {
+	align-items: center;
+	padding: var(--minimal-spacing) var(--medium-spacing);
+
+	span {
+		flex-grow: 1;
+	}
+}
+
+#GameListEntryLabels {
+	align-items: center;
+}
+
+#StatusIcon {
+	margin: 0;
+	order: 1;
+
+	#FriendIsPlaying {
+		@include style.icon(
+			$name: "actions/im-user",
+			$size: "small",
+			$type: "symbolic"
+		);
+
+		position: unset;
+
+		svg {
+			display: none;
+		}
+	}
+}

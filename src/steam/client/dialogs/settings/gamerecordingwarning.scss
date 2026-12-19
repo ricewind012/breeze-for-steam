@@ -18,7 +18,7 @@
 }
 
 #Icon {
-	@include style.icon($size: "smallmedium", $type: "normal");
+	@include style.icon($size: "smallmedium", $type: "symbolic");
 
 	margin: 0;
 

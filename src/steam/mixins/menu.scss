@@ -1,3 +1,5 @@
+@use "mixins/style";
+
 @mixin container {
 	background: var(--window-background-color);
 	border: 1px solid var(--window-border-color);
@@ -8,13 +10,13 @@
 }
 
 @mixin item {
-	min-height: var(--large-element-size);
-	min-width: var(--menu-item-width);
-
 	border: 1px solid transparent;
 	border-radius: var(--corner-radius);
 	color: var(--window-text-color);
 	gap: var(--small-spacing);
+	min-block-size: var(--large-element-size);
+	// Should be obvious why it's not included
+	// min-inline-size: var(--menu-item-width);
 	padding: var(--medium-spacing);
 
 	&:hover {
@@ -22,6 +24,8 @@
 	}
 
 	&:active {
+		--text-color: var(--highlight-text-color);
+
 		background-color: var(--highlight-color);
 		border-color: var(--highlight-color);
 		color: var(--highlight-text-color);
@@ -47,21 +51,24 @@
 
 @mixin item-parent {
 	&::after {
-		width: var(--icon-size-small);
-		height: var(--icon-size-small);
-		background-color: currentColor;
+		@include style.icon(
+			$name: "actions/arrow-right",
+			$size: "small",
+			$type: "symbolic"
+		);
+
 		content: "";
-		mask: icon("arrow-right-symbolic");
 	}
 }
 
 @mixin item-secondary-text {
-	color: color-mix(
+	--text-secondary-color: color-mix(
 		in srgb,
 		var(--window-background-color) 50%,
 		var(--window-text-color) 50%
 	);
-	margin-inline-start: 40px;
+
+	color: var(--text-color, var(--text-secondary-color));
 }
 
 @mixin separator {

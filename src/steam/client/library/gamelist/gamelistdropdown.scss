@@ -1,0 +1,80 @@
+@use "mixins/controls";
+@use "mixins/style";
+
+#Bar {
+	padding: 0 var(--large-spacing);
+}
+
+#CheckboxWithImage {
+	@include controls.button;
+
+	margin: 0;
+
+	&#Active {
+		@include controls.button--checked;
+	}
+
+	svg {
+		@include style.icon($size: "small", $type: "in-button");
+
+		transform: none;
+
+		&.SVGIcon_LinuxLogo2 {
+			--icon: icon("devices/computer");
+		}
+
+		&.SVGIcon_SortBy {
+			--icon: icon("actions/view-sort");
+		}
+
+		&.SVGIcon_ReadyToPlay {
+			--icon: icon("actions/media-playback-start");
+		}
+
+		* {
+			display: none;
+		}
+	}
+}
+
+#Filters {
+	gap: var(--small-spacing);
+}
+
+#MenuHeader {
+	@include controls.dropdown;
+
+	#Arrow {
+		display: none;
+	}
+}
+
+#ScrollToTop {
+	@include controls.button;
+
+	margin-inline-start: var(--medium-spacing);
+
+	&:not(#Visible) {
+		display: none;
+	}
+
+	svg {
+		@include style.icon(
+			$name: "actions/arrow-up",
+			$size: "small",
+			$type: "in-button"
+		);
+
+		border: none;
+		padding: 0;
+
+		* {
+			display: none;
+		}
+	}
+}
+
+#ViewFiltersBar {
+	margin: 0;
+	margin-inline-start: var(--medium-spacing);
+}

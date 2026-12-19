@@ -1,0 +1,27 @@
+@use "mixins/style";
+
+#Container {
+	--icon: icon("actions/arrow-down");
+	// Virtualized list item height
+	--size: 26px;
+
+	block-size: var(--size);
+	inline-size: var(--size);
+	padding: 0;
+
+	&#Collapsed {
+		--icon: icon("actions/arrow-right");
+	}
+
+	&::before {
+		@include style.icon($size: "small", $type: "symbolic");
+
+		content: "";
+		display: block;
+		margin: calc((var(--size) - var(--icon-size-small)) / 2);
+	}
+
+	svg {
+		display: none;
+	}
+}

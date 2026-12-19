@@ -92,10 +92,10 @@
 	}
 }
 
-/// TODO: what is this
 @mixin button--checked {
-	border: var(--button-border);
 	background: var(--button-active-checked-color);
+	border: var(--button-border);
+	box-shadow: none;
 }
 
 @mixin button--disabled {
@@ -276,7 +276,7 @@
 }
 
 @mixin text-field {
-	background-color: var(--view-background-color);
+	background: var(--view-background-color);
 	border: 1px solid var(--view-border-color);
 	border-radius: var(--corner-radius);
 	height: var(--large-element-size);
@@ -294,7 +294,7 @@
 
 @mixin text-field--disabled {
 	color: var(--view-disabled-text-color);
-	background-color: var(--view-disabled-background-color);
+	background: var(--view-disabled-background-color);
 	border: 1px solid var(--view-disabled-border-color);
 
 	&::placeholder {

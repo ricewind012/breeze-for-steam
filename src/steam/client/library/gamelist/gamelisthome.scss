@@ -1,0 +1,42 @@
+@use "mixins/controls";
+
+#Bar {
+	@include controls.button;
+
+	&:where(#Selected) {
+		@include controls.button--checked;
+	}
+}
+
+#CollectionButton {
+	margin-inline-start: var(--medium-spacing);
+}
+
+#CollectionIcon {
+	--icon-box-size: calc(
+		var(--icon-size-small) / 2 - var(--minimal-spacing) / 2
+	);
+
+	block-size: var(--icon-size-small);
+	gap: var(--minimal-spacing);
+	grid-template-columns: var(--icon-box-size) var(--icon-box-size);
+	grid-template-rows: var(--icon-box-size) var(--icon-box-size);
+	inline-size: var(--icon-size-small);
+	margin: -1px;
+	padding: 0;
+}
+
+#CollectionIconBox {
+	background: currentColor;
+}
+
+#Icon {
+	fill: rgb(from var(--button-active-text-color) r g b / 10%);
+	inset: 0;
+}
+
+#Label {
+	color: inherit;
+	font: inherit;
+	margin: 0;
+}

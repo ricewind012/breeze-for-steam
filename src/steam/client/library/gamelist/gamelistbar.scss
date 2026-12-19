@@ -1,0 +1,21 @@
+#Container {
+	background: var(--view-background-color);
+	color: var(--view-text-color);
+	gap: var(--medium-spacing);
+	padding-block-start: var(--medium-spacing);
+
+	& > [style$="height: 0px;"] {
+		display: none;
+	}
+}
+
+#GameListHomeAndSearch {
+	background: none;
+	block-size: var(--large-element-size);
+	box-shadow: none;
+	padding: 0 var(--large-spacing);
+}
+
+#HomeBox {
+	overflow: visible;
+}

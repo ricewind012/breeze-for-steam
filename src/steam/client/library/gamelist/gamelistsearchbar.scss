@@ -1,0 +1,50 @@
+@use "mixins/controls";
+@use "mixins/style";
+
+#AdvancedSearchButton {
+	@include controls.button;
+
+	svg {
+		@include style.icon(
+			$name: "actions/view-filter",
+			$size: "small",
+			$type: "in-button"
+		);
+	}
+}
+
+#AdvancedSearchContainer {
+	background: none;
+}
+
+#Container {
+	background: none;
+	gap: var(--medium-spacing);
+	margin: 0 var(--large-spacing);
+}
+
+#SearchInput {
+	color: var(--view-text-color);
+
+	&::before {
+		@include style.icon(
+			$name: "actions/search",
+			$size: "small",
+			$type: "symbolic"
+		);
+
+		content: "";
+		inset-block: calc((var(--large-element-size) - var(--icon-size-small)) / 2);
+		inset-inline: calc(var(--medium-spacing) + 1px);
+		opacity: 0.75;
+		position: absolute;
+		z-index: 3;
+	}
+
+	.DialogTextInputBase {
+		inline-size: 100%;
+		padding-inline-start: calc(
+			var(--icon-size-small) + var(--medium-spacing) * 2
+		);
+	}
+}

@@ -6,6 +6,8 @@
 
 #contextMenu {
 	@include menu.container;
+
+	//min-inline-size: calc(var(--menu-item-width) + var(--medium-spacing) * 2);
 }
 
 #contextMenuContents {
@@ -19,8 +21,8 @@
 	// #UpperCase
 	text-transform: none;
 
-	&:has(.DialogCheckbox.Active, .SVGIcon_Check) {
-		//@include menu.item-check;
+	&#SubMenu {
+		@include menu.item-parent;
 	}
 
 	&#active {

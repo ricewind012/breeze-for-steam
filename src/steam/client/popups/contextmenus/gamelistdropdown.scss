@@ -1,0 +1,30 @@
+@use "mixins/menu";
+
+#AppCount {
+	@include menu.item-secondary-text;
+
+	opacity: 1;
+}
+
+#Row {
+	@include menu.item;
+
+	font: inherit;
+
+	.DialogCheckbox {
+		flex: 0 0 auto;
+	}
+
+	.DialogToggle_Label {
+		flex-grow: 1;
+	}
+}
+
+#Rule {
+	@include menu.separator;
+}
+
+#ViewName {
+	display: flex;
+	justify-content: space-between;
+}

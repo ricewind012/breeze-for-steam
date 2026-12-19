@@ -126,9 +126,25 @@
 }
 
 :where(.DialogInput_ClearAction) {
-	@include controls.button;
+	--button-default-size: 28px;
+	--button-padding: 4px;
 
-	inset-inline-end: var(--medium-spacing);
+	@include controls.button-flat;
+
+	inset-block-start: 2px;
+	inset-inline-end: 2px;
+
+	svg {
+		@include style.icon(
+			$name: "actions/edit-clear",
+			$size: "small",
+			$type: "in-button"
+		);
+
+		* {
+			display: none;
+		}
+	}
 }
 
 :where(.DialogInput_Wrapper) {
@@ -180,6 +196,8 @@
 
 	&::placeholder {
 		@include controls.text-field-placeholder;
+
+		font: inherit;
 	}
 }
 
@@ -192,6 +210,13 @@
 
 :where(.DialogToggle_Label) {
 	line-height: 1;
+
+	& > span {
+		display: block;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
 }
 
 :where(.DialogThreeColLayout),

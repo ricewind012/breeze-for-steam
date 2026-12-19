@@ -1,0 +1,33 @@
+#Container {
+	background: none;
+	border: none;
+	box-shadow: none;
+}
+
+#SectionCount {
+	color: inherit;
+	font: inherit;
+	margin-inline-start: var(--small-spacing);
+	opacity: 0.75;
+}
+
+#SectionHeaderContent {
+	color: var(--view-text-color);
+	padding: var(--small-spacing) var(--medium-spacing);
+
+	#Container#Selected & {
+		background: var(--view-highlight-color);
+	}
+}
+
+#SectionName {
+	block-size: unset;
+	color: inherit;
+	font: inherit;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+#SectionRule {
+	display: none;
+}
