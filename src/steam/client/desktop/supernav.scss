@@ -2,6 +2,7 @@
 
 // Uhhh, yeah. Holy shit
 #Arrow {
+	@include controls.button;
 	@include controls.button-flat;
 
 	border: none;

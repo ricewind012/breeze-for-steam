@@ -16,6 +16,7 @@
 	--button-default-size: 28px;
 	--button-padding: 4px;
 
+	@include controls.button;
 	@include controls.button-flat;
 
 	inset-inline-end: 2px;

@@ -57,7 +57,7 @@
     --kcolorscheme-window-background-normal: custom-color("kcolorscheme", "active", "window", "background", "normal");
     --kcolorscheme-window-background-alternate: custom-color("kcolorscheme", "active", "window", "background", "alternate");
     --kcolorscheme-window-decoration-frame: custom-color("kcolorscheme", "active", "window", "decoration", "frame");
-    --kcolorscheme-window-decoration-focus-active: custom-color("kcolorscheme", "active", "window", "decoration", "focus");
+    --kcolorscheme-window-decoration-focus: custom-color("kcolorscheme", "active", "window", "decoration", "focus");
     --kcolorscheme-window-foreground-text-disabled: custom-color("kcolorscheme", "disabled", "window", "foreground", "text");
     --kcolorscheme-window-background-disabled: custom-color("kcolorscheme", "disabled", "window", "background", "normal");
     --kcolorscheme-window-decoration-frame-disabled: custom-color("kcolorscheme", "disabled", "window", "decoration", "frame");

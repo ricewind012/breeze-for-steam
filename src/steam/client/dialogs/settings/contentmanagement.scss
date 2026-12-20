@@ -125,6 +125,7 @@ $-colors: (
 }
 
 #DriveSettingsButton {
+	@include controls.button;
 	@include controls.button-flat;
 
 	position: absolute;

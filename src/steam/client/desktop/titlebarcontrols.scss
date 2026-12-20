@@ -4,6 +4,7 @@
 
 #AccountMenu {
 	@include controls.dropdown;
+	@include controls.button-flat;
 
 	margin-inline-end: var(--medium-spacing);
 
@@ -25,6 +26,7 @@
 
 #Button {
 	@include controls.button;
+	@include controls.button-flat;
 
 	margin-inline-end: var(--medium-spacing);
 

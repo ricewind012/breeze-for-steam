@@ -145,7 +145,7 @@
 
 	--focus-outline-alpha: 0.3;
 	--focus-color: rgb(
-		from var(--kcolorscheme-window-decoration-focus-active) r g b /
+		from var(--kcolorscheme-window-decoration-focus) r g b /
 		var(--focus-outline-alpha)
 	);
 

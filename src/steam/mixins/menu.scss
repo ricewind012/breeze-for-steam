@@ -74,7 +74,7 @@
 @mixin separator {
 	background-color: var(--window-border-color);
 	height: 1px;
-	margin: var(--small-spacing);
+	margin: var(--minimal-spacing) var(--corner-radius);
 
 	&.with-title {
 		background-color: transparent;

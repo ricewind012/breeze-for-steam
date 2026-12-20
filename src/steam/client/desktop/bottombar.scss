@@ -42,6 +42,7 @@
 
 #DownloadStatusContent {
 	@include controls.button;
+	@include controls.button-flat;
 
 	& > #Icon {
 		@include style.icon(

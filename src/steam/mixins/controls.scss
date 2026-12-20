@@ -106,8 +106,6 @@
 }
 
 @mixin button-flat {
-	@include button;
-
 	background: none;
 	border-color: transparent;
 	box-shadow: none;
