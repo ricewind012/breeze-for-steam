@@ -1,5 +1,8 @@
 :root {
 	/* my own, everything below is union */
+	--icon-checkmark: file("checkmark");
+	--icon-radio: file("radio");
+
 	--text-fixed: var(--general-text-font, 10pt / var(--text-line-height) "Hack");
 	--text-font: var(--general-text-font, 10pt / var(--text-line-height) "Noto Sans");
 	--text-line-height: 1.3;

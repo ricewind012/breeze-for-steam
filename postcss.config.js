@@ -9,7 +9,12 @@ import {
 	selectorReplacementPlugin,
 } from "web-app-class-maps/postcss-plugins";
 
+const svgDataUrl = (content) =>
+	`url("data:image/svg+xml,${encodeURIComponent(content)}")`;
 const unquote = (str) => str.replace(/"/g, "");
+
+/** @type {Map<string, string>} */
+const icons = new Map();
 
 const functions = {
 	/**
@@ -20,12 +25,15 @@ const functions = {
 	file: async (name) => {
 		const fileName = `${unquote(name)}.svg`;
 		const file = join("assets", "icons", fileName);
-		const content = encodeURIComponent(await readFile(file, "utf8"));
-		return `url("data:image/svg+xml,${content}")`;
+		const content = await readFile(file, "utf8");
+		return svgDataUrl(content);
 	},
 
 	/**
-	 * Output: `icon("name")` => `var(--icon-${name})`
+	 * Output:
+	 *
+	 * - `icon("name")` => `var(--icon-${name})`
+	 * - `icon("actions/clock")` => `url("data:image/svg+xml,${content}")`
 	 *
 	 * @param {string} name File name without the extension.
 	 * @param {"16" | "22" | "24" | "32" | "48" | "64"} size Icon size.
@@ -37,8 +45,14 @@ const functions = {
 		}
 
 		const file = `/usr/share/icons/breeze/${lhs}/${size}/${rhs}.svg`;
-		const content = encodeURIComponent(await readFile(file, "utf8"));
-		return `url("data:image/svg+xml,${content}")`;
+		if (icons.has(file)) {
+			const content = icons.get(file);
+			return svgDataUrl(content);
+		}
+
+		const content = await readFile(file, "utf8");
+		icons.set(file, content);
+		return svgDataUrl(content);
 	},
 };
 

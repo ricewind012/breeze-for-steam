@@ -27,7 +27,7 @@
 	path {
 		background: currentColor;
 		d: path("M0 0h16v16H0z");
-		mask: var(--icon-arrow-right);
+		mask: icon("actions/arrow-right");
 		// --icon-size-small, but if it's set to <=17px, it becomes mangled
 		mask-size: 18px;
 	}

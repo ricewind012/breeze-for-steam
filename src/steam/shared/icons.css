@@ -1,6 +1,0 @@
-:where(:root) {
-	--icon-arrow-down: file("arrow-down");
-	--icon-arrow-right: file("arrow-right");
-	--icon-checkmark: file("checkmark");
-	--icon-radio: file("radio");
-}
