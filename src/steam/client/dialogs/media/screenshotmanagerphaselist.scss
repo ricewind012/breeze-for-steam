@@ -1,0 +1,60 @@
+@use "mixins/controls";
+@use "mixins/style";
+
+#DateHeader {
+	@include style.heading($level: 1, $type: "primary");
+
+	color: inherit;
+}
+
+#GameHeader {
+	@include style.heading($level: 2);
+
+	color: inherit;
+}
+
+#InputFilter {
+	all: unset;
+
+	position: relative;
+
+	&::before {
+		@include controls.text-field-search-icon;
+
+		content: "";
+	}
+
+	input {
+		@include controls.text-field;
+		@include controls.text-field-search;
+	}
+
+	svg {
+		display: none;
+	}
+}
+
+#PhaseGridItem {
+	background: var(--view-background-alternate-color);
+	border-radius: var(--corner-radius);
+	color: inherit;
+	font: inherit;
+
+	&#PhaseDetails {
+		border-start-end-radius: 0;
+		border-end-end-radius: 0;
+	}
+
+	&#PhaseMediaList {
+		border-start-start-radius: 0;
+		border-end-start-radius: 0;
+	}
+}
+
+#PhaseListContainer {
+	background: none;
+}
+
+#PhaseTimestamp #Date {
+	font-weight: bold;
+}

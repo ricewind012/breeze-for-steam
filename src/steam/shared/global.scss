@@ -1,3 +1,5 @@
+@use "mixins/controls";
+
 :root {
 	--control-height-1: var(--small-element-size);
 	--control-height-2: var(--medium-element-size);
@@ -18,6 +20,12 @@
 ::before,
 ::after {
 	box-sizing: border-box;
+}
+
+::placeholder {
+	@include controls.text-field-placeholder;
+
+	font: inherit;
 }
 
 body {

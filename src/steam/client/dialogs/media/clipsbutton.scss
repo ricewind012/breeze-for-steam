@@ -1,0 +1,24 @@
+@use "mixins/style";
+
+#CancelButton,
+#ShareSaveButton {
+	svg {
+		@include style.icon($size: "small", $type: "in-button");
+
+		display: block;
+		margin: 0;
+
+		// TODO?
+		* {
+			display: none;
+		}
+	}
+}
+
+#CancelButton {
+	--icon: icon("actions/dialog-cancel");
+}
+
+#ShareSaveButton {
+	--icon: icon("actions/download");
+}

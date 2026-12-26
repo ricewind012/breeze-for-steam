@@ -1,0 +1,171 @@
+@use "mixins/application";
+@use "mixins/controls";
+@use "mixins/style";
+
+#ButtonBox {
+	@include controls.dropdown;
+
+	opacity: 1;
+
+	&:not(#Combobox)::after {
+		display: none;
+	}
+
+	&#Active {
+		@include controls.button--checked;
+	}
+
+	&#Disabled {
+		@include controls.button--disabled;
+	}
+
+	&::before {
+		@include style.icon($size: "small", $type: "in-button");
+
+		content: "";
+	}
+
+	svg {
+		display: none;
+	}
+
+	#Text {
+		color: inherit;
+	}
+}
+
+#DesktopBottomGlass {
+	display: none;
+}
+
+#FocusedScreenshotImageContainer {
+	background: #000;
+	border-block-end: 1px solid var(--window-border-color);
+}
+
+#Metadata {
+	align-items: center;
+	color: inherit;
+	font: inherit;
+
+	#Link {
+		@include style.link;
+	}
+
+	#UploadedIcon {
+		color: inherit;
+	}
+}
+
+#ScreenshotFormActions,
+#ScreenshotFormRow {
+	gap: var(--medium-spacing);
+
+	& > :first-child {
+		--icon: icon("actions/trash-empty");
+	}
+
+	& > :nth-child(2) {
+		--icon: icon("actions/im-user");
+	}
+
+	& > :nth-child(3),
+	& > :nth-child(2):last-child {
+		--icon: icon("actions/document-share");
+	}
+}
+
+#ScreenshotFormRow:where(:not(#Stretch)) {
+	inset-block-start: var(--medium-spacing);
+	inset-inline-end: var(--medium-spacing);
+	position: fixed;
+
+	:where(#ButtonBox) {
+		@include controls.button-flat;
+	}
+}
+
+#StickyHeader {
+	@include application.toolbar;
+
+	block-size: var(--stickyHeaderHeight);
+	border: none;
+	border-block-end: 1px solid var(--header-border-color);
+	border-image: none;
+	box-shadow: none;
+	inline-size: 100%;
+	justify-content: center;
+}
+
+#TopList {
+	padding: 0;
+}
+
+#TopListButtonGroup {
+	gap: var(--medium-spacing);
+	margin: 0;
+
+	$-icons: (
+		1: (
+			1: "actions/view-list-icons",
+			2: "actions/view-list-details",
+			3: "actions/view-filter",
+			4: "actions/view-filter",
+		),
+		2: (
+			1: "actions/document-share",
+			2: "actions/trash-empty",
+			3: "actions/document-multiple",
+			4: "actions/configure",
+		),
+	);
+
+	@each $k, $v in $-icons {
+		@each $lhs, $rhs in $v {
+			&:nth-child(#{$k}) > :nth-child(#{$lhs}) {
+				--icon: icon(#{$rhs});
+			}
+		}
+	}
+
+	// For when select mode is active
+	&:nth-child(2) > :nth-child(4):nth-last-child(2) {
+		--icon: icon("actions/dialog-cancel");
+	}
+
+	&:nth-child(2) > :nth-child(5) {
+		--icon: icon("actions/configure");
+	}
+
+	// Phase list
+	&:nth-child(2) > :only-child {
+		--icon: icon("actions/configure");
+	}
+}
+
+#TopListButtonRow {
+	flex-direction: column;
+	gap: var(--medium-spacing);
+	margin: 0;
+}
+
+#TopListTitle {
+	html[browsertype="DirectHWND"] & {
+		display: none;
+	}
+}
+
+#UGCCount {
+	align-items: center;
+	font: inherit;
+	gap: var(--small-spacing);
+}
+
+#UGCCountIcon {
+	block-size: var(--icon-size-smallmedium);
+	inline-size: var(--icon-size-smallmedium);
+}
+
+#UGCMetadata {
+	color: inherit;
+}

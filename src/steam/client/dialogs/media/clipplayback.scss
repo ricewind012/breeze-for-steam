@@ -1,0 +1,131 @@
+@use "mixins/controls";
+@use "mixins/style";
+
+#AddMarkerCtn {
+	--icon: icon("actions/mark-location");
+
+	@include controls.button;
+
+	svg {
+		color: inherit;
+	}
+}
+
+// Right hand side
+#ClipControlsCtn {
+	gap: var(--medium-spacing);
+	margin: 0;
+
+	svg {
+		// Steam icons are really specific here
+		background: none;
+	}
+}
+
+#ClipIcon svg {
+	@include style.icon(
+		$name: "actions/edit-cut",
+		$size: "small",
+		$type: "in-button"
+	);
+}
+
+#LeftControls {
+	// For the only non-identifiable icon there
+	--icon: icon("actions/view-fullscreen");
+
+	gap: var(--medium-spacing);
+
+	svg {
+		@include style.icon($size: "small", $type: "in-button");
+
+		flex-shrink: 0;
+	}
+}
+
+#PlaybackButton {
+	@include controls.button;
+
+	margin: 0;
+	transform: none;
+
+	:where(svg) {
+		@include style.icon($size: "small", $type: "in-button");
+
+		flex-shrink: 0;
+	}
+}
+
+#PlaybackControls {
+	margin-inline: 10px;
+	min-block-size: unset;
+}
+
+// Use a gap, then make a container child and use margin on children, ty valve
+#PlaybackControlsCtn > #FlexRow {
+	gap: var(--medium-spacing);
+
+	& > :nth-child(1) {
+		--icon: icon("actions/media-seek-backward");
+	}
+
+	& > :nth-child(2) {
+		--icon: icon("actions/media-skip-backward");
+	}
+
+	& > :nth-child(3) {
+		--icon: icon("actions/media-playback-start");
+
+		&:has(> div > svg > [d^="M14"]) {
+			--icon: icon("actions/media-playback-pause");
+		}
+	}
+
+	& > :nth-child(4) {
+		--icon: icon("actions/media-seek-forward");
+	}
+
+	& > :nth-child(5) {
+		--icon: icon("actions/media-skip-forward");
+	}
+}
+
+#PlayTimeRow {
+	// V*lve forgot this one
+	align-items: center;
+	block-size: var(--large-element-size);
+	padding: var(--medium-spacing);
+	inset: var(--medium-spacing);
+	inset-block-end: unset;
+	// Supposedly it has a tooltip, but it never displays, amazing
+	pointer-events: none;
+	position: fixed;
+
+	#TimeBar {
+		color: inherit;
+		font: var(--text-fixed);
+	}
+
+	#TimeDash,
+	#TimeTotal {
+		color: inherit;
+		opacity: 0.75;
+	}
+}
+
+#RightButtons {
+	gap: var(--medium-spacing);
+	inset-block-start: var(--medium-spacing);
+	inset-inline-end: var(--medium-spacing);
+	position: fixed;
+
+	:where(button) {
+		@include controls.button-flat;
+	}
+}
+
+#VolumeControls {
+	--icon: icon("status/audio-volume-high");
+
+	padding: 0;
+}

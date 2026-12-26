@@ -1,0 +1,20 @@
+@use "mixins/menu";
+
+#ComboboxSelector {
+	padding: 0;
+}
+
+#ComboboxSelectorContextMenu {
+	@include menu.container;
+}
+
+#SearchBar {
+	all: unset;
+
+	&::after {
+		@include menu.separator;
+
+		content: "";
+		display: block;
+	}
+}

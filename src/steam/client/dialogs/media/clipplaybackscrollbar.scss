@@ -1,0 +1,46 @@
+#PlayHeadAnnotation,
+#RangeAnnotation {
+	inset-block-start: var(--medium-spacing);
+	opacity: 1;
+
+	svg {
+		opacity: 1;
+	}
+}
+
+#ScrollbarAndSiblings {
+	border-block-end: 1px solid var(--bar-track-active-border-color);
+	padding: 0;
+}
+
+#ScrollBarCtn {
+	margin-inline: var(--medium-spacing);
+}
+
+#ScrollThumb {
+	backdrop-filter: none;
+	background: var(--bar-track-active-background-color);
+	block-size: calc(var(--scrollbar-size) - var(--medium-spacing) * 2);
+	border: 1px solid var(--bar-track-active-border-color);
+	border-radius: var(--small-element-size);
+	box-shadow: none;
+	filter: none;
+	inset-block-start: var(--medium-spacing);
+	opacity: 1;
+
+	&:hover {
+		border-color: var(--bar-handle-active-highlight-border-color);
+	}
+
+	&:active {
+		background: var(--bar-handle-active-highlight-color);
+		border-color: var(--bar-handle-active-highlight-border-color);
+	}
+}
+
+#ScrollTrack {
+	background: var(--window-background-color);
+	block-size: var(--scrollbar-size);
+	box-shadow: none;
+	padding: var(--medium-spacing);
+}

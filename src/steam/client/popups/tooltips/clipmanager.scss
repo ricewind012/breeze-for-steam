@@ -1,0 +1,26 @@
+@use "mixins/controls";
+@use "mixins/style";
+
+#GameIcon {
+	block-size: var(--icon-size-smallmedium);
+	inline-size: var(--icon-size-smallmedium);
+}
+
+#ListItemTooltipBase {
+	@include controls.tooltip;
+}
+
+#ListItemTooltipDetail {
+	color: inherit;
+	font: inherit;
+
+	&#Weak {
+		opacity: 0.75;
+	}
+}
+
+#Title {
+	@include style.heading($level: 4, $type: "primary");
+
+	color: inherit;
+}

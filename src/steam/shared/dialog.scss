@@ -3,9 +3,9 @@
 
 :where(.DialogBody) {
 	a {
-		color: var(--kcolorscheme-window-foreground-link);
+		@include style.link;
+
 		font: inherit;
-		text-decoration: underline;
 	}
 
 	// Used in launch options and app properties dialogs
@@ -193,12 +193,6 @@
 	&:disabled,
 	&:read-only {
 		@include controls.text-field--disabled;
-	}
-
-	&::placeholder {
-		@include controls.text-field-placeholder;
-
-		font: inherit;
 	}
 }
 

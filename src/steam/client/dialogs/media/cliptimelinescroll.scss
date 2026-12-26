@@ -1,0 +1,14 @@
+#ContentContainer,
+#TimelineScrollContainer {
+	block-size: 50px;
+}
+
+#ScrollAndControlsCtn {
+	min-block-size: 50px;
+	margin: 0;
+
+	& > div {
+		display: flex;
+		flex-direction: column-reverse;
+	}
+}

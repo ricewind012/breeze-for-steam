@@ -27,24 +27,14 @@
 	color: var(--view-text-color);
 
 	&::before {
-		@include style.icon(
-			$name: "actions/search",
-			$size: "small",
-			$type: "symbolic"
-		);
+		@include controls.text-field-search-icon;
 
 		content: "";
-		inset-block: calc((var(--large-element-size) - var(--icon-size-small)) / 2);
-		inset-inline: calc(var(--medium-spacing) + 1px);
-		opacity: 0.75;
-		position: absolute;
-		z-index: 3;
 	}
 
 	.DialogTextInputBase {
+		@include controls.text-field-search;
+
 		inline-size: 100%;
-		padding-inline-start: calc(
-			var(--icon-size-small) + var(--medium-spacing) * 2
-		);
 	}
 }

@@ -1,0 +1,68 @@
+@use "mixins/controls";
+@use "mixins/menu";
+
+#AllChats,
+#Chat {
+	flex-direction: row;
+	font: inherit;
+	max-inline-size: unset;
+
+	#Name {
+		font: inherit;
+		mask: none;
+		padding: 0;
+		text-align: start;
+	}
+}
+
+#AllChatsIcon {
+	block-size: var(--icon-size-medium);
+	flex-shrink: 0;
+	inline-size: var(--icon-size-medium);
+	margin: 0;
+	padding: 0;
+}
+
+#AllChatsMenu {
+	#Chat::before {
+		display: none;
+	}
+
+	input {
+		@include controls.text-field;
+
+		margin: 0;
+		margin-block-end: var(--small-spacing);
+	}
+}
+
+#ChatDivider {
+	display: none;
+}
+
+#ChatLabel,
+#SectionTitle {
+	@include menu.title;
+
+	text-transform: none;
+}
+
+#ChatRow {
+	flex-direction: column;
+	margin: 0;
+}
+
+#ShareMenuButton {
+	// TODO: icons
+	svg {
+		display: none;
+	}
+}
+
+#ShareMenuLabel {
+	margin: 0;
+}
+
+#ShareSheet {
+	padding: 0;
+}

@@ -72,6 +72,11 @@ $-heading-levels: (
 	}
 }
 
+@mixin link {
+	color: var(--kcolorscheme-window-foreground-link);
+	text-decoration: underline;
+}
+
 /// `Text` -> `(Text)`
 @mixin parenthesize {
 	&::before {

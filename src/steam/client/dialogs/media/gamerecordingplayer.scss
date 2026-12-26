@@ -1,0 +1,45 @@
+@use "mixins/controls";
+@use "mixins/style";
+
+#PlayerError {
+	backdrop-filter: blur(2em);
+	background: #0008;
+	margin: -2px;
+
+	#Button {
+		@include controls.button;
+
+		letter-spacing: 0;
+		text-transform: none;
+
+		&#DisableButton {
+			@include controls.button--disabled;
+		}
+	}
+
+	#Buttons {
+		gap: var(--medium-spacing);
+	}
+
+	#Description,
+	#Title {
+		backdrop-filter: none;
+		color: #fff;
+		text-shadow: none;
+	}
+
+	#Description {
+		background: none;
+		font: inherit;
+		opacity: 1;
+		padding-block: 1em;
+
+		a {
+			@include style.link;
+		}
+	}
+
+	#Title {
+		@include style.heading($level: 1, $type: "primary");
+	}
+}

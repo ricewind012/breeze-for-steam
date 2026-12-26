@@ -1,0 +1,55 @@
+@use "mixins/controls";
+@use "mixins/style";
+
+#Button {
+	// The others I don't really know. V*lve decided it's a genius idea to have
+	// a button in a fucking TOOLTIP, which is not even clickable, since it just
+	// goes away upon hovering over it...
+	&#AddMarker > svg {
+		@include style.icon(
+			$name: "actions/mark-location",
+			$size: "small",
+			$type: "symbolic"
+		);
+
+		color: inherit;
+		filter: none;
+		opacity: 1;
+	}
+}
+
+#ImageContainer {
+	background: none;
+	border-radius: 0;
+	box-shadow: none;
+	position: unset;
+
+	#NoRecordedContent {
+		@include style.heading($level: 2, $type: "primary");
+	}
+}
+
+#ThumbnailContainerOffset {
+	// As #ImageContainer isn't absolutely positioned, it takes the entire tooltip
+	// to the bottom now
+	//inset-block-end: 162px;
+	padding: 0;
+	position: relative;
+}
+
+#ThumbnailContents {
+	@include controls.tooltip;
+
+	padding: 0;
+}
+
+#TimeDisplayContainer {
+	color: inherit;
+	font: var(--text-fixed);
+	margin: 0;
+	padding: 0;
+}
+
+#TooltipChildren {
+	background: none;
+}

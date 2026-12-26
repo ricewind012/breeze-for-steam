@@ -158,7 +158,7 @@
 	}
 
 	#NameText {
-		text-decoration: underline;
+		@include style.link;
 	}
 
 	#UnsubscribeButton {

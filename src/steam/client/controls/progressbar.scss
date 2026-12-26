@@ -1,0 +1,11 @@
+@use "mixins/controls";
+
+#Percent {
+	@include controls.bar-track--filled;
+
+	height: inherit;
+}
+
+#ProgressBar {
+	@include controls.bar-track($orient: "horizontal");
+}

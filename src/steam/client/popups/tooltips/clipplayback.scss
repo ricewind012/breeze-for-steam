@@ -1,0 +1,5 @@
+@use "mixins/controls";
+
+#AddMarkerTooltip {
+	@include controls.tooltip;
+}

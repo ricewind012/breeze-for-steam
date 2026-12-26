@@ -45,7 +45,7 @@
 }
 
 @mixin item--hovered {
-	background-color: var(--focus-color);
+	background: var(--focus-color);
 	border-color: var(--highlight-color);
 }
 
@@ -72,30 +72,32 @@
 }
 
 @mixin separator {
-	background-color: var(--window-border-color);
-	height: 1px;
+	background: var(--window-border-color);
+	block-size: 1px;
 	margin: var(--minimal-spacing) var(--corner-radius);
+}
 
-	&.with-title {
-		background-color: transparent;
-		border-bottom: 1px solid var(--window-border-color);
-		color: color-mix(
-			in srgb,
-			var(--window-background-color) 50%,
-			var(--window-text-color) 50%
-		);
-		font-weight: bold;
-		height: var(--large-element-size);
-		/* Make the separator bit wider than rest of the content */
-		margin-inline: -2px;
-		padding: var(--small-spacing);
+@mixin title {
+	align-items: center;
+	background: transparent;
+	color: color-mix(
+		in srgb,
+		var(--window-background-color) 50%,
+		var(--window-text-color) 50%
+	);
+	display: flex;
+	font: var(--text-font);
+	font-weight: bold;
+	gap: var(--large-spacing);
+	height: var(--large-element-size);
+	/* Make the separator bit wider than rest of the content */
+	margin-inline: -2px;
+	padding: var(--small-spacing);
 
-		&:disabled {
-			color: color-mix(
-				in srgb,
-				var(--window-background-color) 50%,
-				var(--window-disabled-text-color) 50%
-			);
-		}
+	&::after {
+		background: var(--window-border-color);
+		block-size: 1px;
+		content: "";
+		flex-grow: 1;
 	}
 }

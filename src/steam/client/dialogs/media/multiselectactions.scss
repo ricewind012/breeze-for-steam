@@ -1,0 +1,37 @@
+@use "mixins/controls";
+@use "mixins/style";
+
+// I don't really want to bother with the padding here, because it somehow
+// already fits. It doesn't really matter, though, I don't know where in KDE you
+// would see something like that anyway.
+
+#ButtonRow {
+	gap: var(--medium-spacing);
+
+	& > :last-child {
+		--icon: icon("actions/dialog-cancel");
+	}
+}
+
+#DialogCarrot {
+	background: var(--tooltip-background-color);
+	// magic number
+	inset-inline-start: 27px;
+}
+
+#ExplainerText {
+	color: inherit;
+	font: inherit;
+}
+
+#MultiSelectActionDialogContainer {
+	@include controls.tooltip;
+
+	inset-inline: -20px 0;
+}
+
+#Title {
+	@include style.heading($level: 2, $type: "primary");
+
+	color: inherit;
+}

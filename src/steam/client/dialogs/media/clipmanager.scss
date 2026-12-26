@@ -1,0 +1,71 @@
+@use "mixins/application";
+@use "mixins/controls";
+@use "mixins/style";
+
+#BackgroundImageGlow {
+	filter: saturate(3) brightness(300%) blur(50px);
+
+	&:hover {
+		transform: translate(-10%) translateY(-125%) scale(1.05);
+	}
+}
+
+#CheckboxContainer {
+	@include controls.checkable($type: "checkmark");
+
+	position: absolute;
+
+	&:not(:empty) {
+		@include controls.checkable--checked;
+	}
+
+	svg {
+		display: none;
+	}
+}
+
+#ListItem {
+	block-size: 100%;
+	border: 1px solid transparent;
+	border-radius: var(--corner-radius);
+	box-shadow: none;
+	inline-size: 100%;
+
+	&#Selected {
+		border-color: var(--highlight-color);
+		filter: none;
+	}
+}
+
+#ListItemThumbnailImg {
+	border-radius: inherit;
+	box-shadow: none;
+}
+
+#OpenedItemContainer {
+	#AppNameHeader {
+		display: none;
+	}
+}
+
+#OpenedItemHeaderControls {
+	@include application.toolbar;
+
+	#BackLabel {
+		@include controls.button;
+		@include controls.button-flat;
+
+		letter-spacing: 0;
+		transform: none;
+
+		svg {
+			@include style.icon(
+				$name: "actions/arrow-left",
+				$size: "small",
+				$type: "in-button"
+			);
+
+			transform: none;
+		}
+	}
+}

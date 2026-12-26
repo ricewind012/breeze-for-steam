@@ -1,0 +1,50 @@
+@use "mixins/controls";
+
+// Screenshot share dialog, in the same CSS module...
+
+#CaptionField {
+	@include controls.text-field;
+
+	font: inherit;
+}
+
+#CloudStorageImpact {
+	color: inherit;
+	font: inherit;
+}
+
+#ScreenshotShareDialog {
+	gap: var(--medium-spacing);
+	margin-block-start: var(--large-spacing);
+
+	#Button {
+		flex: initial;
+	}
+
+	#ButtonBox::before {
+		display: none;
+	}
+
+	#Buttons {
+		gap: var(--medium-spacing);
+	}
+
+	#Label {
+		color: inherit;
+		font: inherit;
+
+		&#Narrow {
+			display: none;
+		}
+
+		&#Wide {
+			display: initial;
+		}
+	}
+}
+
+#SpoilerField,
+#VisibilityField {
+	gap: var(--medium-spacing);
+	min-block-size: var(--large-element-size);
+}
