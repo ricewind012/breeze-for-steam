@@ -1,0 +1,19 @@
+#Container {
+	background: none;
+}
+
+#InnerContainer {
+	color: inherit;
+}
+
+#LibraryHome {
+	background: none;
+	padding: 0;
+}
+
+#UpdatesContainer {
+	background: none;
+	block-size: unset;
+	border-block-end: 1px solid var(--window-border-color);
+	padding: 16px 24px;
+}

@@ -1,0 +1,17 @@
+#DropDownItems {
+	margin: 0;
+}
+
+#OptionsRule {
+	margin-block-start: calc(var(--minimal-spacing) * 2 + 1px);
+	overflow: visible;
+	position: relative;
+
+	&::before {
+		background: var(--window-border-color);
+		block-size: 1px;
+		content: "";
+		inset: calc(var(--minimal-spacing) * -2) var(--corner-radius);
+		position: absolute;
+	}
+}

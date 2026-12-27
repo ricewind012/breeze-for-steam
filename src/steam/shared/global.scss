@@ -33,6 +33,10 @@ body {
 	font: var(--text-font);
 }
 
+[style="display: contents; color: var(--color-text-body-body);"] {
+	color: inherit;
+}
+
 // Fix some bullshit CSS behavior
 .tool-tip-source {
 	display: flex;

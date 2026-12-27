@@ -1,0 +1,50 @@
+@use "mixins/controls";
+@use "mixins/style";
+
+#HeaderPageControls {
+	align-items: center;
+	color: inherit;
+	font: inherit;
+	gap: var(--small-spacing);
+	margin-block-end: var(--large-spacing);
+}
+
+#Name {
+	@include style.heading($level: 2, $type: "primary");
+}
+
+#PageClickContainer {
+	gap: var(--medium-spacing);
+}
+
+#PageLeft,
+#PageRight {
+	@include controls.button;
+
+	margin: 0;
+
+	&#Disabled {
+		@include controls.button--disabled;
+
+		opacity: 1;
+	}
+
+	svg {
+		@include style.icon($size: "small", $type: "in-button");
+
+		transform: none;
+
+		// TODO
+		* {
+			display: none;
+		}
+	}
+}
+
+#PageLeft {
+	--icon: icon("actions/arrow-left");
+}
+
+#PageRight {
+	--icon: icon("actions/arrow-right");
+}

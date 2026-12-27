@@ -1,0 +1,21 @@
+#AppDetailsMain {
+	border: none;
+}
+
+#AppDetailsTransitionGroup {
+	background: none;
+}
+
+#LibraryWindowDivider {
+	background: var(--window-border-color);
+	inline-size: 1px;
+	min-inline-size: 1px;
+
+	&::before {
+		block-size: 100%;
+		content: "";
+		inline-size: 5px;
+		margin-inline-start: -2px;
+		position: absolute;
+	}
+}

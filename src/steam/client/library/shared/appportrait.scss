@@ -1,0 +1,46 @@
+@use "mixins/controls";
+@use "mixins/style";
+
+#FooterBlurImage {
+	margin-block-start: -100px;
+	margin-inline-start: -230px;
+	opacity: 1;
+}
+
+#FooterBlurImageContainer {
+	filter: blur(2em);
+}
+
+// The layout is total cancer here, so I'm not even going to try doing the other
+// stuff lol
+#LibraryItemActionButton {
+	--color: var(--neutral-text);
+	--icon: icon("actions/download");
+
+	@include controls.button;
+
+	// Most likely bad visibility, but see above, idc
+	background: color-mix(in srgb, var(--color) 25%, transparent);
+	border-color: var(--color);
+	color: var(--color);
+
+	&#Play {
+		--color: var(--positive-text);
+		--icon: icon("actions/media-playback-start");
+	}
+
+	svg {
+		@include style.icon($size: "small", $type: "in-button");
+
+		margin: 0;
+
+		* {
+			display: none;
+		}
+	}
+}
+
+#RecentGameFooter {
+	border-block-start: 1px solid
+		color-mix(in srgb, currentColor 25%, transparent);
+}

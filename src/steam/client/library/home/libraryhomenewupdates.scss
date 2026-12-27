@@ -1,0 +1,63 @@
+@use "mixins/controls";
+@use "mixins/style";
+
+#EventRowCarousel {
+	margin: 0;
+}
+
+#EventTime {
+	color: inherit;
+	font: var(--text-small);
+	padding-block-end: var(--minimal-spacing);
+}
+
+#GameIcon {
+	block-size: var(--icon-size-smallmedium);
+	inline-size: var(--icon-size-smallmedium);
+}
+
+#GameIconAndName {
+	align-items: center;
+	background: color-mix(in srgb, currentColor 10%, transparent);
+	font: var(--text-small);
+
+	&:hover {
+		background: color-mix(in srgb, currentColor 25%, transparent);
+	}
+}
+
+#GameName {
+	color: inherit;
+}
+
+#PartnerEventRowCapsule_MainImageContainer {
+	border-radius: var(--corner-radius);
+}
+
+#PartnerEventRowCapsule_TextCtn {
+	color: inherit;
+	padding-block-start: var(--minimal-spacing);
+}
+
+#PartnerEventRowCapsule_TextTitle {
+	@include style.heading($level: 4);
+
+	color: inherit;
+	block-size: 2lh;
+}
+
+#SettingsButton {
+	@include controls.button;
+
+	margin: 0;
+
+	svg {
+		@include style.icon(
+			$name: "actions/configure",
+			$size: "small",
+			$type: "in-button"
+		);
+
+		color: inherit;
+	}
+}

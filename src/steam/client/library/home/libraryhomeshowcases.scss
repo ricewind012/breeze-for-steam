@@ -1,0 +1,161 @@
+@use "mixins/controls";
+@use "mixins/style";
+
+#AddShowcase {
+	@include controls.button;
+
+	opacity: 1;
+	margin: 16px;
+
+	svg {
+		@include style.icon(
+			$name: "actions/list-add",
+			$size: "small",
+			$type: "in-button"
+		);
+
+		margin: 0;
+	}
+}
+
+#ChildrenContainer {
+	margin: 0;
+}
+
+#Collapser {
+	@include controls.button;
+
+	svg {
+		@include style.icon($size: "small", $type: "in-button");
+
+		// TODO(controls):
+		margin: -1px;
+
+		&[style="transform: rotate(270deg);"] {
+			--icon: icon("actions/arrow-down");
+		}
+
+		&[style="transform: rotate(90deg);"] {
+			--icon: icon("actions/arrow-up");
+		}
+	}
+}
+
+#DragHandle {
+	inset-block-start: calc(
+		var(--large-element-size) - var(--icon-size-small) * 1.5
+	);
+	opacity: 1;
+
+	svg {
+		@include style.icon(
+			$name: "actions/drag-handle-symbolic",
+			$size: "small",
+			$type: "symbolic"
+		);
+	}
+}
+
+#EmptyMessage {
+	#Message {
+		@include style.heading($level: 1);
+	}
+
+	#ShowcaseArrow {
+		inset-block-start: calc(
+			var(--large-element-size) + var(--medium-spacing) + 24px
+		);
+
+		line,
+		path {
+			stroke: currentColor;
+		}
+	}
+}
+
+#PageButtons {
+	gap: var(--medium-spacing);
+}
+
+#PageLeft,
+#PageRight {
+	@include controls.button;
+
+	margin: 0;
+
+	&#Disabled {
+		@include controls.button--disabled;
+
+		opacity: 1;
+	}
+
+	svg {
+		@include style.icon($size: "small", $type: "in-button");
+
+		transform: none;
+	}
+}
+
+#PageLeft {
+	--icon: icon("actions/arrow-left");
+}
+
+#PageRight {
+	--icon: icon("actions/arrow-right");
+}
+
+#Reordering {
+	#DoneReorderingRow {
+		padding: 16px 24px;
+	}
+}
+
+#Showcase {
+	border: none;
+	border-block-start: 1px solid var(--window-border-color);
+	border-radius: 0;
+	padding: 16px 24px;
+
+	// TODO
+	svg * {
+		display: none;
+	}
+}
+
+#ShowcaseHeader {
+	border: none;
+	color: inherit;
+	margin-block-end: var(--large-spacing);
+	padding: 0;
+
+	&#Reordering {
+		background: none;
+		color: var(--window-disabled-text-color);
+		margin: 0;
+
+		#DeleteButton {
+			@include controls.button;
+
+			opacity: 1;
+
+			svg {
+				@include style.icon(
+					$name: "actions/trash-empty",
+					$size: "small",
+					$type: "in-button"
+				);
+			}
+		}
+
+		#DragHandle {
+			margin: 0;
+		}
+	}
+
+	#CountDisplay {
+		color: inherit;
+		font: inherit;
+		margin-inline-start: var(--small-spacing);
+		opacity: 0.75;
+	}
+}

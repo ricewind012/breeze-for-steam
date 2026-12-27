@@ -122,12 +122,12 @@
 	--complementary-text-color: var(--kcolorscheme-complementary-foreground-text-active);
 	--complementary-background-color: var(--kcolorscheme-complementary-background-normal-active);
 
-	--positive-text: var(--kcolorscheme-view-foreground-positive-active);
-	--neutral-text: var(--kcolorscheme-view-foreground-neutral-active);
-	--negative-text: var(--kcolorscheme-view-foreground-negative-active);
-	--positive-background: var(--kcolorscheme-view-background-positive-active);
-	--neutral-background: var(--kcolorscheme-view-background-neutral-active);
-	--negative-background: var(--kcolorscheme-view-background-negative-active);
+	--positive-text: var(--kcolorscheme-view-foreground-positive);
+	--neutral-text: var(--kcolorscheme-view-foreground-neutral);
+	--negative-text: var(--kcolorscheme-view-foreground-negative);
+	--positive-background: var(--kcolorscheme-view-background-positive);
+	--neutral-background: var(--kcolorscheme-view-background-neutral);
+	--negative-background: var(--kcolorscheme-view-background-negative);
 
 	--changed-foreground: var(--neutral-text);
 	--changed-background: var(--neutral-background);
