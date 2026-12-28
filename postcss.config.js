@@ -66,7 +66,9 @@ export default {
 			includePaths: ["src/steam"],
 			silenceDeprecations: ["legacy-js-api"],
 		}),
-		selectorReplacementPlugin(),
+		selectorReplacementPlugin({
+			ignore: ["steam/client/millennium/styles"],
+		}),
 		appendImportantPlugin({
 			filter: [/^(:where\()?:root/],
 		}),

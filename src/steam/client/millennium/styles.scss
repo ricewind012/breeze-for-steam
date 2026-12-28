@@ -1,0 +1,165 @@
+@use "mixins/controls";
+@use "mixins/style";
+
+:root {
+	--MillenniumText-Font: "Motiva Sans", Arial, Sans-serif;
+	--MillenniumText-HeadingLarge: normal 700 26px/1.4 var(--MillenniumText-Font);
+	--MillenniumText-HeadingMedium: normal 700 22px/1.4 var(
+		--MillenniumText-Font
+	);
+	--MillenniumText-HeadingSmall: normal 700 18px/1.4 var(--MillenniumText-Font);
+	--MillenniumText-BodyLarge: normal 400 16px/1.4 var(--MillenniumText-Font);
+	--MillenniumText-BodyMedium: normal 400 14px/1.4 var(--MillenniumText-Font);
+	--MillenniumText-BodySmall: normal 400 12px/1.4 var(--MillenniumText-Font);
+
+	--MillenniumTextColor-Normal: #fff;
+	--MillenniumTextColor-Muted: #969696;
+	--MillenniumTextColor-Success: #59bf40;
+	--MillenniumTextColor-Error: #bf4040;
+	--MillenniumTextColor-Warning: #bfbd40;
+
+	--MillenniumSpacing-Small: var(--small-spacing);
+	--MillenniumSpacing-Normal: var(--medium-spacing);
+	--MillenniumSpacing-Large: var(--large-spacing);
+
+	--MillenniumControls-BorderRadius: var(--corner-radius);
+	--MillenniumControls-IconSize: 16px;
+}
+
+:where(.MillenniumButton) {
+	$-icons: (
+		"browse-plugin-local-files": "places/folder",
+		"install-plugin": "actions/download",
+		"save": "actions/document-save",
+	);
+
+	@each $k, $v in $-icons {
+		&[data-button-type="#{$k}"] {
+			--icon: icon(#{$v});
+		}
+	}
+
+	svg {
+		@include style.icon($size: "small", $type: "in-button");
+	}
+}
+
+:where(.MillenniumButtonsSection) {
+	inset-block-start: var(--medium-spacing);
+	inset-inline-end: var(--medium-spacing);
+	margin: 0;
+	position: absolute;
+
+	.MillenniumButton {
+		@include controls.button-flat;
+
+		&.Disabled {
+			background: none;
+		}
+	}
+}
+
+.MillenniumColorPicker {
+	--size: var(--large-element-size);
+
+	margin: 0;
+}
+
+.MillenniumDesktopSidebar {
+	background-color: var(--view-background-color);
+	border-inline-end: 1px solid var(--window-border-color);
+	color: var(--view-text-color);
+	inset-inline: 0;
+	transform: none;
+}
+
+.MillenniumDesktopSidebar_EditorContent {
+	padding: 0;
+
+	:where(.DialogBody) {
+		padding: 16px;
+	}
+}
+
+.MillenniumDesktopSidebar_EditorHeader {
+	box-shadow: none;
+	inset-block-start: 0;
+	inset-inline-end: 0;
+	margin: 0;
+	padding: var(--medium-spacing);
+	position: absolute;
+	z-index: 5;
+
+	:where(.DialogDropDown) {
+		@include controls.button-flat;
+	}
+}
+
+.MillenniumDesktopSidebar_LibraryItemButton {
+	svg {
+		background: none;
+		mask: none;
+	}
+}
+
+.MillenniumDesktopSidebar_Overlay {
+	background: rgb(0 0 0 / 0.2);
+}
+
+.MillenniumDesktopSidebar_Title {
+	@include style.heading($level: 1);
+
+	background: none;
+	border-block-end: 1px solid var(--window-border-color);
+	box-shadow: none;
+	color: inherit;
+	padding: var(--medium-spacing);
+
+	:where(.MillenniumIconButton) {
+		@include controls.button-flat;
+	}
+}
+
+.MillenniumIconButton {
+	$-icons: (
+		Download: "actions/download",
+		KaratDown: "actions/arrow-down",
+		KaratLeft: "actions/arrow-left",
+		Settings: "actions/configure",
+	);
+
+	@each $k, $v in $-icons {
+		&[data-icon-name="#{$k}"] {
+			--icon: icon(#{$v});
+		}
+	}
+}
+
+.MillenniumItem_Version span {
+	@include style.parenthesize;
+
+	background: none;
+	color: inherit;
+	font: inherit;
+	gap: 0;
+	opacity: 0.75;
+	padding: 0;
+}
+
+.MillenniumLogsSection {
+	position: unset;
+}
+
+.MillenniumPlugins_Metrics span {
+	--badge-color: var(--window-text-color);
+
+	@include controls.badge;
+}
+
+.MillenniumSettings {
+	border: none;
+
+	.PageListColumn > :first-child {
+		color: revert;
+	}
+}

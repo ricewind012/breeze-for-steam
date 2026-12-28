@@ -1,0 +1,12 @@
+@use "mixins/style";
+
+#PanelSectionTitle {
+	@include style.heading($level: 4, $type: "primary");
+
+	border-block-end: 1px solid var(--window-border-color);
+	color: inherit;
+	letter-spacing: 0;
+	margin-block-end: var(--medium-spacing);
+	padding-block-end: var(--small-spacing);
+	text-transform: none;
+}

@@ -29,6 +29,32 @@
 	@error "Unknown direction '#{$dir}'.";
 }
 
+/// Source: https://invent.kde.org/frameworks/kirigami/-/blob/78880fad9d7f36fe46d88090710661acfbb31c36/src/controls/Badge.qml
+/// (not in Union as of 2026-12-28)
+@mixin badge {
+	align-items: center;
+	// :66
+	background: color-mix(in srgb, var(--badge-color) 20%, transparent);
+	border: 1px solid var(--badge-color);
+	border-radius: 9001px;
+	// :67
+	color: color-mix(
+		in srgb,
+		var(--window-text-color) 83%,
+		var(--badge-color) 17%
+	);
+	display: flex;
+	// :30
+	font: var(--text-small);
+	// :29
+	font-weight: bold;
+	gap: var(--small-spacing);
+	min-block-size: var(--medium-element-size);
+	min-inline-size: var(--medium-element-size);
+	// :22
+	padding: var(--small-spacing) calc(var(--small-spacing) * 2);
+}
+
 @mixin bar-handle {
 	background: var(--bar-handle-active-background-color);
 	block-size: var(--bar-handle-size);

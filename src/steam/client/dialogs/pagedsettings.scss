@@ -40,6 +40,16 @@ $-icons: (
 	"/properties/gamerecording": "devices/camera-video",
 	"/properties/privacy": "actions/view-private",
 	"/properties/customization": "actions/configure",
+
+	// Millennium
+	"/millennium/settings/general": "actions/configure",
+
+	"/millennium/settings/themes": "actions/draw-brush",
+	"/millennium/settings/quickcss": "actions/speedometer",
+	"/millennium/settings/plugins": "actions/view-list-text",
+
+	"/millennium/settings/updates": "actions/download",
+	"/millennium/settings/logs": "places/folder-log",
 );
 
 #PageListItem_Icon {
