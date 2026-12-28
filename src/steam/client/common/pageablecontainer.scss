@@ -19,7 +19,7 @@
 
 #PageLeft,
 #PageRight {
-	@include controls.button;
+	@include controls.icon-button;
 
 	margin: 0;
 
@@ -30,14 +30,7 @@
 	}
 
 	svg {
-		@include style.icon($size: "small", $type: "in-button");
-
 		transform: none;
-
-		// TODO
-		* {
-			display: none;
-		}
 	}
 }
 

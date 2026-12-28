@@ -1,6 +1,5 @@
 @use "mixins/application";
 @use "mixins/controls";
-@use "mixins/style";
 
 #BackgroundImageGlow {
 	filter: saturate(3) brightness(300%) blur(50px);
@@ -52,19 +51,13 @@
 	@include application.toolbar;
 
 	#BackLabel {
-		@include controls.button;
+		@include controls.icon-button($name: "actions/arrow-left");
 		@include controls.button-flat;
 
 		letter-spacing: 0;
 		transform: none;
 
 		svg {
-			@include style.icon(
-				$name: "actions/arrow-left",
-				$size: "small",
-				$type: "in-button"
-			);
-
 			transform: none;
 		}
 	}

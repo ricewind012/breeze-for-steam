@@ -58,20 +58,7 @@
 	}
 
 	#TrashButton {
-		@include controls.button;
-
-		svg {
-			@include style.icon(
-				$name: "actions/trash-empty",
-				$size: "small",
-				$type: "in-button"
-			);
-
-			// Align for borders
-			// TODO: mixin?
-			margin-block-start: -1px;
-			margin-inline-start: -1px;
-		}
+		@include controls.icon-button($name: "actions/trash-empty");
 	}
 }
 

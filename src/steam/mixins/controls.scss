@@ -207,6 +207,28 @@
 	border: var(--button-border-highlight);
 }
 
+/// @param {String} $icon-sel
+/// @param {String} $name
+/// @param {"in-button" | "normal" | "symbolic"} $type
+@mixin icon-button($icon-sel: "svg", $name: null, $type: "symbolic") {
+	@if $name {
+		--icon: icon(#{$name});
+	}
+
+	@include button;
+
+	svg {
+		@include style.icon($size: "small", $type: "in-button");
+
+		margin: -1px;
+
+		// TODO
+		* {
+			display: none;
+		}
+	}
+}
+
 @mixin switch {
 	align-items: center;
 	background-color: var(--switch-indicator-active-background-color);

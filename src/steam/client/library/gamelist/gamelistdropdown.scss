@@ -1,12 +1,11 @@
 @use "mixins/controls";
-@use "mixins/style";
 
 #Bar {
 	padding: 0 var(--large-spacing);
 }
 
 #CheckboxWithImage {
-	@include controls.button;
+	@include controls.icon-button;
 
 	margin: 0;
 
@@ -15,8 +14,6 @@
 	}
 
 	svg {
-		@include style.icon($size: "small", $type: "in-button");
-
 		transform: none;
 
 		&.SVGIcon_LinuxLogo2 {
@@ -29,10 +26,6 @@
 
 		&.SVGIcon_ReadyToPlay {
 			--icon: icon("actions/media-playback-start");
-		}
-
-		* {
-			display: none;
 		}
 	}
 }
@@ -50,7 +43,7 @@
 }
 
 #ScrollToTop {
-	@include controls.button;
+	@include controls.icon-button($name: "actions/arrow-up");
 
 	margin-inline-start: var(--medium-spacing);
 
@@ -59,18 +52,8 @@
 	}
 
 	svg {
-		@include style.icon(
-			$name: "actions/arrow-up",
-			$size: "small",
-			$type: "in-button"
-		);
-
 		border: none;
 		padding: 0;
-
-		* {
-			display: none;
-		}
 	}
 }
 

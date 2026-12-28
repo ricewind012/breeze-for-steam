@@ -1,6 +1,5 @@
 @use "mixins/application";
 @use "mixins/controls";
-@use "mixins/style";
 
 #FocusBar,
 #URLBarReplacement {
@@ -37,15 +36,7 @@
 	gap: var(--medium-spacing);
 
 	#ReloadButton {
-		@include controls.button;
-
-		svg {
-			@include style.icon(
-				$name: "actions/view-refresh",
-				$size: "small",
-				$type: "in-button"
-			);
-		}
+		@include controls.icon-button($name: "actions/view-refresh");
 	}
 }
 

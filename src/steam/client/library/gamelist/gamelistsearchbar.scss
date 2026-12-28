@@ -1,16 +1,7 @@
 @use "mixins/controls";
-@use "mixins/style";
 
 #AdvancedSearchButton {
-	@include controls.button;
-
-	svg {
-		@include style.icon(
-			$name: "actions/view-filter",
-			$size: "small",
-			$type: "in-button"
-		);
-	}
+	@include controls.icon-button($name: "actions/view-filter");
 }
 
 #AdvancedSearchContainer {

@@ -47,17 +47,11 @@
 }
 
 #SettingsButton {
-	@include controls.button;
+	@include controls.icon-button($name: "actions/configure");
 
 	margin: 0;
 
 	svg {
-		@include style.icon(
-			$name: "actions/configure",
-			$size: "small",
-			$type: "in-button"
-		);
-
 		color: inherit;
 	}
 }

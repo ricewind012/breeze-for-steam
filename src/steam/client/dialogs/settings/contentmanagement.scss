@@ -125,7 +125,7 @@ $-colors: (
 }
 
 #DriveSettingsButton {
-	@include controls.button;
+	@include controls.icon-button($name: "actions/application-menu");
 	@include controls.button-flat;
 
 	position: absolute;
@@ -134,12 +134,6 @@ $-colors: (
 	margin: 0;
 
 	svg {
-		@include style.icon(
-			$name: "actions/application-menu",
-			$size: "small",
-			$type: "in-button"
-		);
-
 		flex-shrink: 0;
 	}
 }

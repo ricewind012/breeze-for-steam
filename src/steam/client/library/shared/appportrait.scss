@@ -1,5 +1,4 @@
 @use "mixins/controls";
-@use "mixins/style";
 
 #FooterBlurImage {
 	margin-block-start: -100px;
@@ -17,7 +16,7 @@
 	--color: var(--neutral-text);
 	--icon: icon("actions/download");
 
-	@include controls.button;
+	@include controls.icon-button;
 
 	// Most likely bad visibility, but see above, idc
 	background: color-mix(in srgb, var(--color) 25%, transparent);
@@ -27,16 +26,6 @@
 	&#Play {
 		--color: var(--positive-text);
 		--icon: icon("actions/media-playback-start");
-	}
-
-	svg {
-		@include style.icon($size: "small", $type: "in-button");
-
-		margin: 0;
-
-		* {
-			display: none;
-		}
 	}
 }
 

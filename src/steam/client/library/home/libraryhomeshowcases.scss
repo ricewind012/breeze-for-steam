@@ -2,20 +2,10 @@
 @use "mixins/style";
 
 #AddShowcase {
-	@include controls.button;
+	@include controls.icon-button($name: "actions/list-add");
 
 	opacity: 1;
 	margin: 16px;
-
-	svg {
-		@include style.icon(
-			$name: "actions/list-add",
-			$size: "small",
-			$type: "in-button"
-		);
-
-		margin: 0;
-	}
 }
 
 #ChildrenContainer {
@@ -23,14 +13,9 @@
 }
 
 #Collapser {
-	@include controls.button;
+	@include controls.icon-button;
 
 	svg {
-		@include style.icon($size: "small", $type: "in-button");
-
-		// TODO(controls):
-		margin: -1px;
-
 		&[style="transform: rotate(270deg);"] {
 			--icon: icon("actions/arrow-down");
 		}
@@ -79,7 +64,7 @@
 
 #PageLeft,
 #PageRight {
-	@include controls.button;
+	@include controls.icon-button;
 
 	margin: 0;
 
@@ -90,8 +75,6 @@
 	}
 
 	svg {
-		@include style.icon($size: "small", $type: "in-button");
-
 		transform: none;
 	}
 }
@@ -134,17 +117,9 @@
 		margin: 0;
 
 		#DeleteButton {
-			@include controls.button;
+			@include controls.icon-button($name: "actions/trash-empty");
 
 			opacity: 1;
-
-			svg {
-				@include style.icon(
-					$name: "actions/trash-empty",
-					$size: "small",
-					$type: "in-button"
-				);
-			}
 		}
 
 		#DragHandle {

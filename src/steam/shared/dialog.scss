@@ -129,23 +129,11 @@
 	--button-default-size: 28px;
 	--button-padding: 4px;
 
-	@include controls.button;
+	@include controls.icon-button($name: "actions/edit-clear");
 	@include controls.button-flat;
 
 	inset-block-start: 2px;
 	inset-inline-end: 2px;
-
-	svg {
-		@include style.icon(
-			$name: "actions/edit-clear",
-			$size: "small",
-			$type: "in-button"
-		);
-
-		* {
-			display: none;
-		}
-	}
 }
 
 :where(.DialogInput_Wrapper) {
