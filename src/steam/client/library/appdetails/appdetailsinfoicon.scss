@@ -1,0 +1,13 @@
+@use "mixins/style";
+
+#MoreInfoIcon {
+	@include style.icon(
+		$name: "actions/help-about",
+		$size: "small",
+		$type: "symbolic"
+	);
+}
+
+#MoreInfoIconQuestionMark {
+	display: none;
+}

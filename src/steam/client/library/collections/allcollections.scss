@@ -1,0 +1,93 @@
+@use "mixins/controls";
+@use "mixins/style";
+
+#Collection {
+	// fits pretty well actually
+	@include controls.button;
+
+	&#NewCollection {
+		#BigPlus {
+			@include style.icon(
+				$name: "actions/list-add",
+				$size: "large",
+				$type: "symbolic"
+			);
+
+			color: inherit;
+		}
+	}
+
+	#DynamicCollection svg {
+		@include style.icon(
+			$name: "actions/tag",
+			$size: "small",
+			$type: "symbolic"
+		);
+
+		color: inherit;
+
+		// TODO
+		* {
+			display: none;
+		}
+	}
+}
+
+#CollectionBG {
+	display: none;
+}
+
+#CollectionLabel {
+	color: inherit;
+	font: inherit;
+	inline-size: 100%;
+	inset-block-end: 0;
+	letter-spacing: 0;
+	padding: var(--large-spacing) calc(var(--large-spacing) * 2);
+	text-shadow: none;
+	text-transform: none;
+}
+
+#CollectionLabelCount {
+	color: inherit;
+	font: inherit;
+	opacity: 0.75;
+}
+
+#DisplayCaseContainerBounds {
+	mask: linear-gradient(#000 40%, #0000 60% 100%);
+
+	#CapsuleImage {
+		border-bottom-color: #252525;
+		border-left-color: #252525;
+		// The alternative is remove all depth, but I don't want to, so this
+		// should look good enough
+		margin: var(--small-spacing);
+
+		// Only looks good with 3+ apps
+		&:first-child:not(:last-child, :nth-last-child(2)) {
+			transform: translateY(-50%);
+		}
+	}
+}
+
+#Grid {
+	padding-block: var(--large-spacing);
+}
+
+#Header {
+	color: inherit;
+	gap: var(--small-spacing);
+}
+
+#Label {
+	@include style.heading($level: 1);
+
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+#ScrollContainer {
+	background: none;
+	border: none;
+}

@@ -1,0 +1,95 @@
+@use "mixins/controls";
+@use "mixins/style";
+
+#AppStatus {
+	// retain the layout
+	visibility: hidden;
+}
+
+#AppTitle {
+	@include style.heading($level: 3, $type: "primary");
+
+	color: inherit;
+	margin: 0;
+	text-shadow: none;
+}
+
+#AppPortraitHover {
+	@include controls.tooltip;
+
+	// Make the border blend in with the bg
+	border: none;
+	box-shadow:
+		0px 2px var(--popup-shadow-size) 0px rgb(0 0 0 / 0.2),
+		inset 0 0 0 1px var(--tooltip-border-color);
+	padding: 0;
+}
+
+#CapsuleBackground {
+	filter: blur(24px) brightness(1.5) opacity(0.5) saturate(2);
+}
+
+#Content {
+	// The text is below bg apparently? It isn't noticeable by default, though
+	position: relative;
+}
+
+#DownloadContainer {
+	// #AppStatus height
+	margin-block-end: 25px;
+	padding: 0 var(--large-spacing);
+}
+
+#DownloadStatus {
+	background: none;
+	inline-size: 100%;
+	padding: 0;
+}
+
+#DownloadStatusDetails {
+	color: inherit;
+	font: var(--text-small);
+	margin: 0;
+}
+
+#DownloadStatusTitle {
+	@include style.heading($level: 4, $type: "primary");
+
+	color: inherit;
+	margin: 0;
+	margin-block-end: var(--small-spacing);
+}
+
+#FriendsCircle {
+	display: none;
+}
+
+#FriendsContainer {
+	background: color-mix(in srgb, currentColor 20%, transparent);
+}
+
+#FriendsHeader {
+	margin: 0;
+}
+
+#FriendsLabel {
+	color: inherit;
+	font: inherit;
+	margin-block-end: var(--small-spacing);
+	text-transform: none;
+}
+
+#PlaytimeDetails {
+	color: inherit;
+	font: inherit;
+	letter-spacing: 0;
+	text-shadow: none;
+
+	#Header {
+		@include style.heading($level: 4, $type: "primary");
+
+		color: inherit;
+		margin-block-end: var(--small-spacing);
+		text-transform: none;
+	}
+}

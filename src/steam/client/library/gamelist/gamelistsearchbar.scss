@@ -2,22 +2,103 @@
 
 #AdvancedSearchButton {
 	@include controls.icon-button($name: "actions/view-filter");
+
+	#AdvancedSearchContainer#Extended & {
+		@include controls.button--checked;
+	}
 }
 
 #AdvancedSearchContainer {
 	background: none;
+	font: inherit;
+}
+
+#AdvancedSearchPane {
+	background-color: var(--view-background-color);
+	border-inline-start: 1px solid var(--window-border-color);
+	border-radius: 0;
+	box-shadow: none;
+	color: var(--view-text-color);
+	inline-size: 600px;
+	inset: 0;
+	inset-inline-start: unset;
+	min-block-size: 100%;
+	position: fixed;
+	transform-origin: 100% 50%;
+}
+
+#AdvancedSearchPaneContainer#Visible {
+	&::before {
+		display: none;
+	}
+
+	#AdvancedSearchDismissalOverlay {
+		background: rgb(0 0 0 / 0.2);
+	}
 }
 
 #Container {
 	background: none;
-	gap: var(--medium-spacing);
+	font: inherit;
+	gap: var(--small-spacing);
 	margin: 0 var(--large-spacing);
+}
+
+#FilterTag {
+	@include controls.chip;
+
+	align-items: center;
+	block-size: unset;
+	margin: 0;
+	padding: 0;
+
+	#SearchFilterInput#Disabled & {
+		opacity: 1;
+	}
+
+	& > [class] {
+		padding: var(--small-spacing) var(--medium-spacing);
+	}
+
+	& > :not([class]) {
+		--icon: icon("actions/dialog-close");
+
+		@include controls.chip-button;
+
+		svg {
+			opacity: 1;
+		}
+	}
+}
+
+#FiltertagAvatarSpacer {
+	margin: 0;
+}
+
+#FiltertagSpacer {
+	display: none;
+}
+
+#FiltertagUsername {
+	block-size: unset;
+}
+
+#SearchFilterInput {
+	gap: var(--small-spacing);
+	padding: 0;
+}
+
+#SearchFilterInputClear {
+	@include controls.icon-button($name: "actions/dialog-close");
+
+	inset-block-start: 0;
+	inset-inline-end: 0;
 }
 
 #SearchInput {
 	color: var(--view-text-color);
 
-	&::before {
+	#Container:not(#ContainerHide) &::before {
 		@include controls.text-field-search-icon;
 
 		content: "";

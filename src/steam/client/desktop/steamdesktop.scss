@@ -10,11 +10,13 @@
 	block-size: unset;
 	min-block-size: unset;
 	padding: 0;
+	-webkit-app-region: no-drag;
 }
 
 #TitleBar {
 	block-size: unset;
 	flex-direction: column;
+	-webkit-app-region: no-drag;
 }
 
 #TopBar {

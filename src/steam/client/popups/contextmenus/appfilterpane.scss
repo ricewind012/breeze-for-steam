@@ -1,0 +1,12 @@
+@use "mixins/menu";
+
+#DropDownItems {
+	font: inherit;
+}
+
+// And ANOTHER one! fuck off
+#FilterBucket#SearchResultsBox #FilterBucketBoxes {
+	@include menu.container;
+
+	inset-block-start: calc(66px + var(--small-spacing));
+}

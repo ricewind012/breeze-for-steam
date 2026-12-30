@@ -64,6 +64,12 @@
 		var(--header-text-color) 20%
 	);
 
+	--kcolorscheme-tooltip-decoration-frame: color-mix(
+		in srgb,
+		var(--tooltip-background-color) 80%,
+		var(--tooltip-text-color) 20%
+	);
+
 	/* Standard Sizes */
 	--minimal-spacing: 2px;
 	--small-spacing: 4px;
@@ -404,6 +410,9 @@
 		var(--highlight-color) 55%,
 		var(--view-background-color) 45%
 	);
+
+	/* kirigami.css */
+	--chip-background-color: var(--window-background-alternate-color);
 
 	/* popup.css */
 	--tooltip-text-color: var(--kcolorscheme-tooltip-foreground-normal);

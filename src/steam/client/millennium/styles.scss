@@ -67,10 +67,8 @@
 
 .MillenniumDesktopSidebar {
 	background-color: var(--view-background-color);
-	border-inline-end: 1px solid var(--window-border-color);
+	border-inline-start: 1px solid var(--window-border-color);
 	color: var(--view-text-color);
-	inset-inline: 0;
-	transform: none;
 }
 
 .MillenniumDesktopSidebar_EditorContent {

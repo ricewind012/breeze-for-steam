@@ -1,0 +1,48 @@
+@use "mixins/application";
+@use "mixins/controls";
+
+#ActionLabel {
+	@include controls.button-flat;
+
+	inline-size: fit-content;
+	text-transform: none;
+
+	#Option#Disabled & {
+		@include controls.button--disabled;
+
+		filter: none;
+	}
+
+	svg {
+		display: none;
+	}
+}
+
+#Description {
+	background: none;
+	color: inherit;
+	padding: 0;
+}
+
+#Option {
+	@include application.card;
+
+	flex-direction: column-reverse;
+	gap: var(--large-spacing);
+	margin: 0;
+}
+
+#Required {
+	color: var(--negative-text);
+	margin-inline-start: var(--small-spacing);
+}
+
+#SaveSearchDescription {
+	font: inherit;
+	margin-block-start: var(--large-spacing);
+}
+
+#TwoOptionsContainer {
+	background: none;
+	gap: var(--large-spacing);
+}

@@ -1,0 +1,102 @@
+@use "mixins/application";
+@use "mixins/controls";
+@use "mixins/style";
+
+#Container {
+	border: none;
+	color: inherit;
+	padding: 0;
+}
+
+#ContainerScroll {
+	overflow: hidden auto;
+}
+
+#DynamicCollectionSubHeader {
+	padding: 24px;
+	padding-block-end: 0;
+
+	#RightSideButtons {
+		anchor-name: --collectionview--right-side-buttons;
+		padding: 0;
+		position: absolute;
+		inset-block-start: var(--medium-spacing);
+		inset-inline-end: calc(
+			var(--button-default-size) * 2 + var(--medium-spacing) * 3
+		);
+
+		#FreezeButton {
+			@include controls.button;
+
+			text-transform: none;
+		}
+	}
+}
+
+#Header {
+	@include application.toolbar;
+
+	block-size: unset;
+
+	#CollectionName {
+		letter-spacing: 0;
+		text-transform: none;
+
+		&:not(input) {
+			@include style.heading($level: 1);
+		}
+	}
+
+	#DynamicCollectionLabel {
+		display: none;
+	}
+
+	#DynamicCollectionLabelAndButton {
+		background: none;
+		padding: 0;
+
+		#EditButton {
+			--icon: icon("actions/configure");
+		}
+	}
+
+	#EditButton {
+		@include controls.icon-button($name: "actions/document-edit");
+
+		margin: 0;
+		margin-inline-start: var(--medium-spacing);
+		order: 1;
+
+		&#Close {
+			--icon: icon("actions/checkmark");
+		}
+
+		svg {
+			color: inherit;
+		}
+	}
+
+	#Rule {
+		block-size: 0;
+	}
+
+	#SectionCount {
+		@include style.heading($level: 1, $type: "secondary");
+
+		color: inherit;
+		margin-inline-start: var(--medium-spacing);
+	}
+
+	// Edit button
+	& > .tool-tip-source {
+		order: 1;
+	}
+
+	.DialogInput_Wrapper {
+		margin: 0;
+	}
+}
+
+#OuterContainer {
+	background: none;
+}

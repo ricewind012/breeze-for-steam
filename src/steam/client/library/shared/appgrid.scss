@@ -1,8 +1,25 @@
+// Its component has a "subSectionName" prop but I have never seen it in use
+#AppGridSectionFooter,
+#AppGridSectionHeader {
+	display: none;
+}
+
+// Can't bring this to the toolbar, because apparently anchoring decided to not
+// work for the first time ever, better pray that it's an old Chromium bug
+#CollectionOptions {
+	padding: 0;
+}
+
+#GridWithControls {
+	padding: 24px;
+}
+
 #SortingDropDown {
+	align-items: center;
 	font: inherit;
 
 	.DialogDropDown {
-		margin-inline: var(--small-spacing);
+		margin-inline: var(--small-spacing) 0;
 	}
 
 	.DialogDropDown_CurrentDisplay {

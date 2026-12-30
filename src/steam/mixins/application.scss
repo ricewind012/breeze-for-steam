@@ -1,3 +1,23 @@
+/// @param {Boolean} $interactable
+@mixin card($interactable: false) {
+	background: var(--card-background-color);
+	border: 1px solid var(--card-border-color);
+	border-radius: var(--corner-radius);
+	box-shadow: 0px 2px var(--grid-unit) 0px rgb(0 0 0 / 0.1);
+	color: var(--card-text-color);
+	padding: var(--medium-spacing);
+
+	@if $interactable {
+		&:hover {
+			background: var(--card-hover-color);
+		}
+
+		&:active {
+			background: var(--card-pressed-color);
+		}
+	}
+}
+
 @mixin list {
 	padding: var(--large-spacing) var(--small-spacing);
 }

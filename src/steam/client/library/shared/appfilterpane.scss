@@ -1,0 +1,95 @@
+@use "mixins/application";
+@use "mixins/controls";
+@use "mixins/style";
+
+#Buttons {
+	gap: var(--medium-spacing);
+	inset-block-start: var(--medium-spacing);
+	inset-inline-end: var(--medium-spacing);
+	margin-inline-start: 24px;
+
+	// Not embedded
+	#Header ~ & {
+		margin: 0;
+		position: absolute;
+		z-index: 1;
+	}
+
+	#AccessibilityOptionsButton {
+		--icon: icon("preferences/preferences-desktop-accessibility-symbolic", 22);
+
+		&::after {
+			display: none;
+		}
+	}
+
+	#SaveButtonCtn {
+		--icon: icon("actions/document-save");
+	}
+
+	:where(button) {
+		@include controls.button-flat;
+
+		&::before {
+			@include style.icon($size: "small", $type: "in-button");
+
+			content: "";
+		}
+	}
+
+	svg {
+		display: none;
+	}
+}
+
+#Checkbox {
+	font: var(--text-font);
+
+	&:hover {
+		color: inherit;
+	}
+}
+
+#CompatDropDown {
+	.DialogDropDown_CurrentDisplay {
+		padding: 0;
+	}
+}
+
+#Container {
+	padding: 0;
+
+	& > :where(#Filters, #SearchBoxes, #FilterArea) {
+		margin: 12px 24px;
+	}
+}
+
+// lol
+#FilterBucket:where(#LanguageAndGenre) {
+	gap: 8px;
+	margin-inline-start: 24px;
+}
+
+#FilterBucketBoxes {
+	padding: 0;
+}
+
+#FilterBucketLabel {
+	@include style.heading($type: "primary");
+
+	border-block-end: 1px solid var(--window-border-color);
+	color: inherit;
+	margin-block-end: var(--medium-spacing);
+	padding-block-end: var(--small-spacing);
+	text-transform: none;
+}
+
+#Header {
+	@include application.toolbar;
+
+	align-items: center;
+	display: flex;
+	inset-block-start: 0;
+	position: sticky;
+	z-index: 1;
+}
